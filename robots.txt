@@ -8,6 +8,7 @@ Disallow: /catalogue-automobile/
 Disallow: /restaurant-reservation/
 Disallow: /projet-xee/
 Disallow: /kim-kosta/
+Disallow: /chirurgie-genou-cannes/
 
 Disallow: /livret-memoire/
 Disallow: /mediarithmics-structure/
