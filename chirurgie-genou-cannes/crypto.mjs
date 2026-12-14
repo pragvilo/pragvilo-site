@@ -17,7 +17,7 @@ function decode(value, length) {
   return bytes;
 }
 function checkPassword(password) {
-  if (typeof password !== 'string' || [...password].length < 16 || encoder.encode(password).length > 1024) throw new Error('Use a password of at least 16 characters (maximum 1024 UTF-8 bytes).');
+  if (typeof password !== 'string' || [...password].length < 8 || encoder.encode(password).length > 1024) throw new Error('Use a password of at least 8 characters (maximum 1024 UTF-8 bytes).');
 }
 export function validatePayload(payload, { slug } = {}) {
   if (!validSlug(slug) || !exact(payload, ['version', 'slug', 'kdf', 'cipher', 'ciphertext']) || payload.version !== 1 || payload.slug !== slug || !exact(payload.kdf, ['name', 'hash', 'iterations', 'salt']) || payload.kdf.name !== 'PBKDF2' || payload.kdf.hash !== 'SHA-256' || payload.kdf.iterations !== iterations || !exact(payload.cipher, ['name', 'iv', 'tagLength']) || payload.cipher.name !== 'AES-GCM' || payload.cipher.tagLength !== 128) throw invalid();
