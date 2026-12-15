@@ -465,3 +465,25 @@ ol{list-style:none;margin:0;padding:0}
 .logo-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;min-height:56px;margin-top:14px}
 .logo-row img{width:auto;max-width:96px;max-height:22px;object-fit:contain;filter:grayscale(1);opacity:.75}
 mark.tbc{padding:0 .1em;border-radius:4px;background:#FFF6CC;color:inherit}
+
+/* 15/12: second review of the 3 product pages */
+.art-head .sq{display:inline-block}
+.art-frame.pad{padding:0 20px 20px}.art-frame.pad .art-head{padding-inline:0}
+.art-frame .spaces{padding:8px 0 0}
+.art-frame .funnel-steps{padding-top:8px}
+.pp-section.dark .wrap>.mini-label{color:var(--on-dark-2)}
+.pp-section.dark .pp-split>div>p{color:var(--on-dark-2)}
+.reports{position:static;height:auto}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.report-grid .report{position:static;width:auto;transform:none;padding:14px;font-size:13px}
+.kv{display:grid;gap:8px;margin-top:10px;font-size:12px;font-weight:500;color:var(--text-2)}
+.kv li{display:grid;gap:4px}
+.kv i{display:block;width:var(--w);height:8px;border-radius:4px;background:var(--c,var(--navy))}
+.scale-refs.is-pair li{align-items:flex-start;text-align:left;padding-inline:0 clamp(20px,3vw,40px)}
+.scale-refs.is-pair li+li{padding-left:clamp(20px,3vw,40px)}
+.connect .scale-num{margin:18px 0 6px}
+.connect-note{font-size:14px;color:var(--text-2)}
+.flag-line{margin-top:12px}
+.pp-hero .dash-body{grid-template-columns:1fr 1fr}
+.pp-hero .dash-body>div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
+@media(max-width:560px){.report-grid{grid-template-columns:1fr}.scale-refs.is-pair{grid-template-columns:1fr}.scale-refs.is-pair li,.scale-refs.is-pair li+li{padding:20px 0;border-left:0}.scale-refs.is-pair li+li{border-top:1px solid var(--line-strong)}}
