@@ -337,3 +337,35 @@
   }), { threshold: 0.3 });
   scenes.forEach((sc) => io.observe(sc));
 })();
+
+/* Illustrations, after they are built: the AI brief types itself, the customer's day lights up event by event
+   while it is on screen, and the build classes are released so cards answer the pointer. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const scenes = [...document.querySelectorAll('.sc.is-armed')];
+  if (!scenes.length) return;
+  scenes.forEach((sc) => {
+    const lead = sc.querySelector('.sc-lead');
+    const full = lead ? lead.textContent : '';
+    if (lead) { lead.setAttribute('aria-label', full); lead.textContent = ''; lead.classList.add('is-typing'); }
+    const day = sc.querySelector('.sc-track.is-day');
+    let timer = null, k = 0;
+    const steps = day ? [...day.children] : [];
+    const play = () => { if (timer || !steps.length) return; timer = setInterval(() => { steps.forEach((li) => li.classList.remove('is-hot')); steps[k % steps.length].classList.add('is-hot'); k++; }, 1400); };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const mo = new MutationObserver(() => {
+      if (!sc.classList.contains('is-in')) return;
+      mo.disconnect();
+      if (lead) {
+        let i = 0;
+        const type = () => { lead.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(type, 24); else setTimeout(() => lead.classList.remove('is-typing'), 900); };
+        setTimeout(type, 250);
+      }
+      setTimeout(() => {
+        sc.classList.remove('is-armed');
+        if (day) new IntersectionObserver(([e]) => (e.isIntersecting ? play() : stop())).observe(sc);
+      }, 2200);
+    });
+    mo.observe(sc, { attributes: true, attributeFilter: ['class'] });
+  });
+})();

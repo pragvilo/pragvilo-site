@@ -917,3 +917,15 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc.is-armed .sc-track li::before{transform:scaleY(0);transform-origin:top}
 }
 @media(prefers-reduced-motion:reduce){.sc *{animation:none!important;transition:none!important}}
+
+/* 15/12: typing brief, highlighted event, cards that answer the pointer */
+.sc-lead.is-typing::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--accent);animation:sc-caret .8s steps(1) infinite}
+@keyframes sc-caret{50%{opacity:0}}
+.sc-track li .sc-dot{transition:transform .25s var(--ease-out),outline-color .25s}
+.sc-track li.is-hot .sc-dot{transform:scale(1.4);outline:4px solid var(--tint)}
+.sc-track li b{transition:color .25s}
+.sc-track li.is-hot b{color:var(--accent)}
+@media(hover:hover){
+.sc:not(.is-armed) .sc-card{transition:border-color .2s,transform .2s var(--ease-out)}
+.sc:not(.is-armed) .sc-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+}
