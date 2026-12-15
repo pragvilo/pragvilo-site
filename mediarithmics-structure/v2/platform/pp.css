@@ -487,3 +487,16 @@ mark.tbc{padding:0 .1em;border-radius:4px;background:#FFF6CC;color:inherit}
 .pp-hero .dash-body{grid-template-columns:1fr 1fr}
 .pp-hero .dash-body>div:last-child{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
 @media(max-width:560px){.report-grid{grid-template-columns:1fr}.scale-refs.is-pair{grid-template-columns:1fr}.scale-refs.is-pair li,.scale-refs.is-pair li+li{padding:20px 0;border-left:0}.scale-refs.is-pair li+li{border-top:1px solid var(--line-strong)}}
+
+/* 15/12: mobile review of the product pages */
+.pp-section.dark .card.step.is-on{color:var(--white)}
+.set small{display:block;margin-top:2px}
+.set.a .dots{top:56px}
+@media(max-width:560px){
+.pp-hero{background:linear-gradient(180deg,#08254D,#021035)}
+.overlap{height:340px}
+.set{height:62%}
+.set.a{top:68px}
+.match{top:41%;height:35%}
+.match-label{right:0;max-width:72%}
+}
