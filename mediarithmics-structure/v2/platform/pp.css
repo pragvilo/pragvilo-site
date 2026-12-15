@@ -376,3 +376,18 @@ ol{list-style:none;margin:0;padding:0}
 @keyframes pp-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes pp-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes pp-fill{from{background:#D5DEEA;transform:scale(.7)}}
+
+/* CDP fixes after the review (15/12): AI promise in the hero, real proof right under it */
+.pp-ai{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:10px 14px;border:1px solid #8C74F2;border-radius:10px;background:rgba(140,116,242,.12);color:var(--white);font-size:15px;font-weight:500}
+.pp-ai span{color:#B9A9FF}
+.pp-proof{padding-block:clamp(40px,5vw,64px)}
+.pp-proof .marquee{margin-top:18px}
+.pp-quote{display:grid;justify-items:start;gap:18px;max-width:860px;margin:clamp(32px,4vw,48px) auto 0;padding:clamp(24px,3vw,40px)}
+.pp-quote img{height:24px;width:auto}
+.pp-quote blockquote{margin:0;font-size:clamp(19px,1.8vw,24px);line-height:1.4;letter-spacing:-.01em}
+.pp-quote figcaption{display:grid;gap:4px;font-size:14px;color:var(--text-2)}
+.pp-quote figcaption b{color:var(--text);font-size:15px}
+.pp-quote .text-link{margin-top:10px}
+.pp-proof .marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pp-proof .marquee ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-inline:8%;gap:clamp(36px,4vw,64px)}
+.pp-proof .marquee ul::-webkit-scrollbar{display:none}
