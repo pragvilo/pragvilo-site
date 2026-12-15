@@ -18,8 +18,8 @@
     let token = '';
     const ask = async () => {
       q.textContent = 'loading…'; form.answer.value = '';
-      try { const r = await fetch(API); const d = await r.json(); if (!d.question) throw 0; q.textContent = d.question; token = d.token; if (err.textContent.startsWith('The quick check could not load')) err.hidden = true; }
-      catch { q.textContent = 'not available right now'; fail('The quick check could not load. Please try again in a moment, or write to us at ' + MAIL + '.'); }
+      try { const r = await fetch(API); const d = await r.json(); if (!d.question) throw 0; q.textContent = d.question; token = d.token; if (err.textContent.startsWith('The quick check didn')) err.hidden = true; }
+      catch { q.textContent = 'not available right now'; fail('The quick check didn’t load. Try again, or email ' + MAIL + '.'); }
     };
     const MAIL = '<a href="mailto:contact@mediarithmics.com">contact@mediarithmics.com</a>';
     const fail = (msg, field) => { err.innerHTML = msg; err.hidden = false; if (field) field.focus(); };
@@ -38,10 +38,10 @@
         const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         const d = await r.json().catch(() => ({}));
         if (r.ok && d.ok) { form.hidden = true; const done = document.querySelector('.cf-done'); done.hidden = false; done.focus(); return; }
-        if (d.error === 'captcha') { await ask(); fail('The answer to the quick check is not right. Here is a new question.', f.answer); }
+        if (d.error === 'captcha') { await ask(); fail('Wrong answer to the quick check. Here is a new one.', f.answer); }
         else if (d.error === 'fields') fail('Please check the required fields.');
-        else fail('Something went wrong. Please try again, or write to us at ' + MAIL + '.');
-      } catch { fail('Something went wrong. Please try again, or write to us at ' + MAIL + '.'); }
+        else fail('Something went wrong. Try again, or email ' + MAIL + '.');
+      } catch { fail('Something went wrong. Try again, or email ' + MAIL + '.'); }
       send.disabled = false; send.textContent = 'Send';
     });
     ask();
