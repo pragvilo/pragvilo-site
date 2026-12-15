@@ -296,7 +296,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const scenes = [...document.querySelectorAll('.sc')];
   if (!scenes.length) return;
-  const PARTS = '.sc-card,.sc-dark,.sc-track li,.sc-chain>div,.sc-bars li,.sc-meet,.sc-split2>div,.sc-note,.sc-legend li,.sc-ids li,.sc-feed li,.sc-stack li,.sc-core,.sc-node,.sc-sat';
+  const PARTS = '.sc-fh>div,.sc-card,.sc-dark,.sc-track li,.sc-chain>div,.sc-bars li,.sc-meet,.sc-split2>div,.sc-note,.sc-legend li,.sc-ids li,.sc-feed li,.sc-stack li,.sc-core,.sc-node,.sc-sat';
   const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const ease = (v) => 1 - Math.pow(1 - v, 3);
   const num = (el) => {
@@ -331,6 +331,7 @@
       day: sc.querySelector('.sc-track.is-day'), timer: null, k: 0, story, feed, ids, landed: 0,
       tpn: sc.querySelector('.sc-tpn'), avatar: sc.querySelector('.sc-prof2 .ui-avatar'),
       venn: sc.querySelector('.sc-venn'),
+      segs: [...sc.querySelectorAll('.sc-seg')],
       cid: sc.querySelector('.sc-cid'), reach: sc.querySelector('.sc-reach'), sw: sc.querySelector('.sc-sw'),
     };
   });
@@ -389,6 +390,11 @@
     const b = ease(clamp((p - 0.35) / 0.6));
     d.bars.forEach((el) => { el.style.transform = b >= 1 ? '' : `scaleX(${b})`; el.style.transformOrigin = 'left'; });
     d.cols.forEach((el) => { el.style.transform = b >= 1 ? '' : `scaleY(${b})`; el.style.transformOrigin = 'bottom'; });
+    d.segs.forEach((el, i) => {
+      const k = ease(clamp((p - 0.06 - i * 0.15) / 0.17));
+      el.style.transform = k >= 1 ? '' : `scaleX(${k})`;
+      el.style.opacity = k > 0 ? '' : 0;
+    });
     d.lis.forEach((el, j) => el.style.setProperty('--lp', clamp((p - 0.25 - j * 0.12) / 0.22)));
     d.sc.style.setProperty('--cp', clamp((p - 0.35) / 0.25));
     d.sparks.forEach((el) => { el.style.strokeDasharray = 1; el.style.strokeDashoffset = 1 - ease(clamp((p - 0.4) / 0.5)); });

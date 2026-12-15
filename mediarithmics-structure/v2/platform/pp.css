@@ -1253,3 +1253,16 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc-amp span{font-size:13px}
 @media(max-width:560px){.sc-sw{font-size:11px;gap:6px}.sc-amp{gap:14px}.sc-amp .sc-big{font-size:24px}}
 .sc-or{font-size:11px;font-weight:600;color:var(--text-2);text-transform:uppercase;letter-spacing:.06em}
+
+/* 15/12: ConnectID "Every step widens your reach": widening funnel from Sam's PDF */
+.sc-fh{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.sc-fh div{display:grid;gap:3px;align-content:start}
+.sc-fh small{font-size:12px;font-weight:700;color:var(--cyan-text)}
+.sc-fh b{font-size:15px;color:var(--navy)}
+.sc-fh span{font-size:12.5px;line-height:1.4;color:var(--text-2)}
+.sc-fun{display:block;width:100%;height:120px}
+.sc-seg{transform-box:fill-box;transform-origin:left center;stroke-width:1;stroke:#fff}
+.sc-seg.navy{fill:var(--navy)}.sc-seg.teal{fill:#1E87B4}.sc-seg.cyan{fill:var(--cyan)}.sc-seg.green{fill:var(--green)}.sc-seg.orange{fill:var(--orange)}
+.sc-fax{display:flex;justify-content:space-between;margin-top:14px;font-size:12.5px;color:var(--text-2)}
+.sc-fax span:last-child{font-weight:600;color:var(--navy)}
+@media(max-width:700px){.sc-fh{grid-template-columns:1fr 1fr;gap:12px}.sc-fh div:last-child{grid-column:span 2}.sc-fun{height:90px}}
