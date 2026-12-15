@@ -1607,3 +1607,9 @@ footer nav a{padding-block:7px;line-height:1.3}
 .slide.play .dcv2 .dcv-room::after{animation-delay:2.8s}
 .slide.play .dcv2 .dcv-room .sc-ico{animation-delay:2.8s}
 @media(prefers-reduced-motion:reduce){.slide.play .dcv2 .dcv-lines::before,.slide.play .dcv2 .dcv-lines::after{animation:none!important}}
+/* 15/12: ConnectID hero, every device stays inside its own column with clear space between them */
+.sc-cid3 .sc-devs{column-gap:clamp(18px,3vw,32px)}
+.sc-cid3 .sc-scr{box-sizing:border-box}
+.sc-cid3 .is-web .sc-scr{margin:0 12% 7px}
+.sc-cid3 .is-web .sc-scr::after{left:-12%;right:-12%}
+.sc-cid3 .is-stb .sc-scr,.sc-cid3 .is-ctv .sc-scr{margin-inline:6%}
