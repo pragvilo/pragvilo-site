@@ -1217,7 +1217,6 @@ footer nav a{padding-block:7px;line-height:1.3}
 .is-social{grid-template-rows:1fr auto}
 .is-ctv .sc-scr{margin-bottom:5px;overflow:visible}
 .is-ctv .sc-scr::after{content:"";position:absolute;left:35%;right:35%;bottom:-9px;height:3px;background:var(--navy);border-radius:2px}
-.is-stb .sc-scr::after{content:"";position:absolute;right:8px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--coral)}
 .sc-ad{display:grid;gap:1px;padding:6px 8px;border-radius:6px;background:var(--accent);color:var(--white);opacity:.18;transform:translateY(6px);transition:opacity .35s var(--ease-out),transform .35s var(--ease-out)}
 .sc-ad b{font-size:12px;line-height:1.2}
 .sc-ad small{font-size:10px;opacity:.85}
@@ -1342,7 +1341,6 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc-cid3 .is-social .sc-scr{aspect-ratio:10/16;width:56%;justify-self:center;border-radius:12px}
 .sc-cid3 .is-ctv .sc-scr{margin-bottom:6px}
 .sc-cid3 .is-ctv .sc-scr::after{content:"";position:absolute;left:35%;right:35%;bottom:-9px;height:3px;background:var(--navy);border-radius:2px}
-.sc-cid3 .is-stb .sc-scr::before{content:"";position:absolute;right:6px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--coral);z-index:1}
 .sc-dots{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;align-content:center}
 .sc-dots i{aspect-ratio:1;border-radius:50%;background:var(--line);transform:scale(.6);transition:background-color .4s var(--ease-out),transform .4s var(--ease-out);transition-delay:calc(var(--o) * 45ms)}
 .sc-cid3 .sc-dev.is-on .sc-dots i,.sc:not(.is-scrub) .sc-dots i{background:var(--accent);transform:none}
@@ -1372,3 +1370,19 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc-cid3 .sc-scr{overflow:hidden}
 .sc-cid3 .is-ctv .sc-scr{overflow:visible}
 .sc-sw button.sc-knob{background:var(--accent)}.sc-sw.is-off button.sc-knob{background:var(--line-strong)}
+
+/* 15/12: ConnectID hero devices: no red dots, each screen shaped like its device */
+.sc-cid3 .sc-scr::before,.sc-cid3 .sc-scr::after{content:none}
+.sc-cid3 .sc-scr{--dev:var(--navy)}
+.sc-cid3.is-pre .sc-dev:not(.is-on) .sc-scr{--dev:var(--line-strong)}
+.sc-cid3 .is-web .sc-scr,.sc-cid3 .is-stb .sc-scr,.sc-cid3 .is-ctv .sc-scr,.sc-cid3 .is-social .sc-scr{overflow:visible;border-top-width:2px}
+.sc-cid3 .is-web .sc-scr{margin:0 10% 7px;border-radius:6px 6px 2px 2px}
+.sc-cid3 .is-web .sc-scr::after{content:"";position:absolute;left:-14%;right:-14%;bottom:-8px;height:6px;background:var(--dev);border-radius:1px 1px 6px 6px}
+.sc-cid3 .is-stb .sc-scr{margin-bottom:16px;border-radius:4px}
+.sc-cid3 .is-stb .sc-scr::after{content:"";position:absolute;left:24%;right:24%;bottom:-17px;height:10px;background:var(--dev);border-radius:3px}
+.sc-cid3 .is-social .sc-scr{border-width:3px;border-radius:14px;padding-top:12px}
+.sc-cid3 .is-social .sc-scr::before{content:"";position:absolute;top:4px;left:36%;right:36%;height:4px;border-radius:4px;background:var(--dev)}
+.sc-cid3 .is-ctv .sc-scr{margin-bottom:12px;border-radius:3px;border-width:3px}
+.sc-cid3 .is-ctv .sc-scr::after{content:"";position:absolute;left:46%;right:46%;bottom:-11px;height:9px;background:var(--dev)}
+.sc-cid3 .is-ctv .sc-scr::before{content:"";position:absolute;left:30%;right:30%;bottom:-13px;height:3px;border-radius:2px;background:var(--dev)}
+.sc-cid3 .sc-scr::before,.sc-cid3 .sc-scr::after{transition:background-color .3s var(--ease-out)}
