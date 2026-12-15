@@ -357,8 +357,8 @@
     if (d.cid) {
       d.cid.style.setProperty('--cc', ease(clamp((p - 0.02) / 0.14)));
       d.cid.querySelectorAll('.sc-cl').forEach((el, j) => el.style.strokeDashoffset = 1 - ease(clamp((p - 0.2 - j * 0.11) / 0.12)));
-      d.cid.querySelectorAll('.sc-ct').forEach((el, j) => {
-        const k = ease(clamp((p - 0.3 - j * 0.11) / 0.1));
+      d.cid.querySelectorAll('.sc-ct,.sc-dev').forEach((el, j) => {
+        const k = ease(clamp((p - 0.22 - j * 0.13) / 0.12));
         el.style.opacity = k >= 1 ? '' : k; el.style.scale = k >= 1 ? '' : 0.8 + 0.2 * k;
         if (k >= 1 && !el.classList.contains('is-on')) { el.classList.add('is-on'); pulse(el); }
         if (k < 1) el.classList.remove('is-on');
