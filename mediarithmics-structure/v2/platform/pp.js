@@ -10,6 +10,42 @@
     marquee.classList.add('is-live');
   }
 
+  /* Contact form: captcha question from the contact-mediarithmics function, then the message is sent there. */
+  const form = document.querySelector('[data-contact]');
+  if (form) {
+    const API = 'https://ojvlhvsgazatlulliqda.supabase.co/functions/v1/contact-mediarithmics';
+    const q = form.querySelector('[data-question]'), err = form.querySelector('.cf-error'), send = form.querySelector('.cf-submit');
+    let token = '';
+    const ask = async () => {
+      q.textContent = 'loading…'; form.answer.value = '';
+      try { const r = await fetch(API); const d = await r.json(); q.textContent = d.question; token = d.token; }
+      catch { q.textContent = 'unavailable, please reload the page'; }
+    };
+    const fail = (msg, field) => { err.textContent = msg; err.hidden = false; if (field) field.focus(); };
+    form.querySelector('[data-new-question]').addEventListener('click', ask);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); err.hidden = true;
+      const f = form.elements;
+      if (!f.name.value.trim()) return fail('Please enter your name.', f.name);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) return fail('Please enter a valid email address.', f.email);
+      if (!f.message.value.trim()) return fail('Please write a message.', f.message);
+      if (!f.answer.value.trim()) return fail('Please answer the quick check.', f.answer);
+      send.disabled = true; send.textContent = 'Sending…';
+      const body = { token, answer: f.answer.value, website: f.website.value };
+      ['name', 'email', 'company', 'phone', 'reason', 'message'].forEach((k) => { body[k] = f[k].value; });
+      try {
+        const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.ok) { form.hidden = true; const done = document.querySelector('.cf-done'); done.hidden = false; done.focus(); return; }
+        if (d.error === 'captcha') { await ask(); fail('The answer to the quick check is not right. Here is a new question.', f.answer); }
+        else if (d.error === 'fields') fail('Please check the required fields.');
+        else fail('Something went wrong. Please try again, or write to contact@mediarithmics.com.');
+      } catch { fail('Something went wrong. Please try again, or write to contact@mediarithmics.com.'); }
+      send.disabled = false; send.textContent = 'Send';
+    });
+    ask();
+  }
+
   /* Menu: sub-menus open on click, close on Escape or outside click */
   const nav = document.getElementById('navigation');
   const toggle = document.querySelector('.menu-toggle');

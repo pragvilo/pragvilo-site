@@ -528,3 +528,27 @@ footer nav a{padding-block:7px;line-height:1.3}
 /* 15/12: logo strip identical to the homepage; only the top spacing differs (no card overlapping it) */
 .pp-logos{padding-block:clamp(36px,4vw,56px) clamp(16px,2vw,28px)}
 .pp-proof{padding-top:clamp(24px,3vw,40px)}
+
+/* 15/12: contact page (Book a demo) */
+.contact-hero{padding-bottom:clamp(40px,5vw,72px)}
+.contact-hero .wrap{grid-template-columns:minmax(0,1fr)}
+.contact-section{padding-top:clamp(32px,4vw,56px)}
+.contact-form,.cf-done{max-width:760px;padding:clamp(20px,3vw,36px);border-top:3px solid var(--accent)}
+.cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.cf-wide{grid-column:1/-1}
+.cf-field{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--text)}
+.cf-field b{color:var(--coral)}
+.cf-field input,.cf-field select,.cf-field textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--white);font:inherit;font-weight:400;font-size:16px;color:var(--text)}
+.cf-field textarea{resize:vertical}
+.cf-field input:focus,.cf-field select:focus,.cf-field textarea:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:var(--cyan)}
+.cf-captcha{grid-template-columns:auto 90px auto;align-items:center;justify-content:start;gap:12px;padding:14px;border-radius:8px;background:var(--surface)}
+.cf-captcha [data-question]{color:var(--text)}
+.cf-captcha .text-link{padding:6px 0;border:0;background:none;font:inherit;font-size:14px;cursor:pointer}
+.cf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cf-error{margin-top:16px;padding:10px 12px;border-radius:8px;background:#FDECEC;color:#C43D3D;font-size:14px;font-weight:600}
+.cf-submit{margin-top:20px;min-width:160px}
+.cf-submit:disabled{opacity:.6;cursor:wait}
+.cf-note{margin-top:12px;font-size:13px;color:var(--text-2)}
+.cf-done h2{font-size:clamp(26px,3vw,36px)}
+.cf-done p{margin:8px 0 20px;color:var(--text-2)}
+@media(max-width:560px){.cf-grid{grid-template-columns:1fr}.cf-captcha{grid-template-columns:1fr 90px}.cf-captcha>label{grid-column:1/-1}.cf-submit{width:100%}}
