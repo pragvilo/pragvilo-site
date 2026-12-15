@@ -1036,7 +1036,7 @@ footer nav a{padding-block:7px;line-height:1.3}
 /* 15/12: Integrated and Composable as a loop (replaces the block pipeline) */
 .sc-wide{max-width:760px}
 .sc-loop{position:relative;width:100%;max-width:600px;margin:8px auto 0;aspect-ratio:560/420}
-.sc-loop svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sc-loop>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .sc-ring{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--cp,1))}
 .sc-api{fill:none;stroke:var(--line-strong);stroke-width:1;stroke-dasharray:.012 .01;opacity:var(--cp,1)}
 .sc-spoke{stroke:var(--line-strong);stroke-width:1;stroke-dasharray:3 4;opacity:var(--cp,1)}
@@ -1066,3 +1066,21 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc-stack-sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 .sc-stack-sm li{font-size:12px;padding:7px 6px}
 }
+
+/* 15/12: loop, more colour, less diagram: four coloured arcs, tinted step pills, soft API band */
+.sc-band{fill:none;stroke:color-mix(in srgb,var(--cyan) 7%,var(--surface));stroke-width:46;opacity:var(--cp,1)}
+.sc-glow{fill:url(#none);fill:color-mix(in srgb,var(--cyan) 6%,var(--white));stroke:none}
+.sc-arc{fill:none;stroke-width:16;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--cp,1))}
+.sc-arc.cyan{stroke:var(--cyan)}.sc-arc.orange{stroke:var(--orange)}.sc-arc.green{stroke:var(--green)}.sc-arc.coral{stroke:var(--coral)}
+.sc-orbit rect{fill:var(--navy)}
+.sc-node{--c:var(--cyan);gap:7px;padding:8px 14px 8px 9px;border:0;background:color-mix(in srgb,var(--c) 14%,var(--white));box-shadow:0 0 0 3px var(--white);font-size:15px}
+.sc-node.orange{--c:var(--orange)}.sc-node.green{--c:var(--green)}.sc-node.coral{--c:var(--coral)}
+.sc-node .sc-ico{display:inline-grid;place-items:center;width:24px;height:24px;background:var(--c);color:var(--white)}
+.sc-node .sc-ico svg{width:15px;height:15px}
+.sc-sat{display:inline-flex;align-items:center;gap:6px;max-width:none;white-space:nowrap;padding:6px 11px;background:var(--white);border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:600}
+.sc-sat .sc-ico{color:var(--cyan-text)}
+.sc-sat .sc-ico svg{width:15px;height:15px}
+.sc-apil{background:none;color:var(--cyan-text)}
+.sc-core small{color:var(--cyan-text)}
+@media(max-width:560px){.sc-node{padding:5px 9px 5px 5px;font-size:12px}.sc-node .sc-ico{width:20px;height:20px}.sc-band{stroke-width:34}}
+@media(max-width:560px){.sc-stack-sm li{border:1px solid var(--line);border-radius:999px;background:var(--white);font-weight:600}}
