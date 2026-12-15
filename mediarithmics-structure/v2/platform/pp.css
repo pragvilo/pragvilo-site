@@ -441,3 +441,22 @@ ol{list-style:none;margin:0;padding:0}
 .pp-quote-art{display:flex;align-items:center;justify-content:space-between;align-self:stretch;justify-self:stretch;height:clamp(110px,9vw,140px);margin:calc(var(--qp) * -1) calc(var(--qp) * -1) 4px;padding-left:var(--qp);background:var(--mist)}
 .pp-quote-art img{height:24px;width:auto}
 .pp-quote-art .ill{height:100%;mix-blend-mode:multiply}
+
+/* Finishing (15/12): "At scale" figures in the homepage recognition style; lighter placeholder case frame */
+.scale{display:grid;grid-template-columns:minmax(240px,.72fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);margin-top:clamp(28px,3.4vw,48px)}
+.scale-main{position:relative;display:grid;align-content:center;padding:clamp(24px,2.6vw,36px);border-radius:16px}
+.pp .scale-main{border-top:1px solid var(--line)}
+.scale-main::before{content:"";position:absolute;inset:-1px 28px auto;height:4px;background:var(--accent)}
+.scale-main h3{font-size:clamp(48px,5vw,72px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.scale-main p{margin-top:10px;color:var(--text-2);font-size:16px}
+.scale-refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.scale-refs li{display:flex;flex-direction:column;align-items:center;padding:clamp(20px,2.4vw,32px) 16px;text-align:center}
+.scale-refs li+li{border-left:1px solid var(--line-strong)}
+.scale-num{display:inline-block;margin-bottom:14px;padding-bottom:9px;font-size:42px;font-weight:600;letter-spacing:-.04em;line-height:1;background:linear-gradient(var(--accent) 0 0) left bottom/30px 4px no-repeat}
+.scale-refs h3{font-size:18px;font-weight:600;line-height:1.3}
+.scale-refs p{margin-top:2px;color:var(--text-2);font-size:15px;line-height:1.4}
+@media(max-width:700px){.scale{grid-template-columns:minmax(0,1fr)}.scale-refs li{padding-inline:8px}}
+@media(min-width:1001px){.case{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr)}}
+.case-art{min-height:200px;border:1px dashed var(--line-strong);background:radial-gradient(circle,var(--line) 1px,transparent 1.2px) 0 0/16px 16px,var(--white)}
+.case-art b{font-size:clamp(20px,2vw,26px)}
+@media(max-width:1000px){.case-art{min-height:150px}}
