@@ -500,3 +500,29 @@ mark.tbc{padding:0 .1em;border-radius:4px;background:#FFF6CC;color:inherit}
 .match{top:41%;height:35%}
 .match-label{right:0;max-width:72%}
 }
+@media(max-width:560px){
+/* 4. Clean room steps and apps: swipe instead of a long stack */
+.spaces,.apps{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}
+.spaces::-webkit-scrollbar,.apps::-webkit-scrollbar{display:none}
+.spaces>*,.apps>*{flex:0 0 78%;scroll-snap-align:start}
+.spaces-own{display:grid!important;grid-template-columns:1fr!important}
+/* 5. No text under 12px */
+.mini-label,.scene-kicker,.art-head,.art-head span,.dash-head .note,.pp main small,.flag,.tag{font-size:12px}
+/* 6. Bigger tap area for text links */
+.text-link{display:inline-block;padding-block:10px}
+/* 7. Cockpit dashboard: two columns */
+.pp-hero .dash-body{grid-template-columns:1fr 1fr!important}
+.pp-hero .dash-body>div{padding:14px;border-top:1px solid var(--line)}
+.pp-hero .dash-body>div:first-child{grid-column:1/-1;border-top:0}
+.pp-hero .dash-body>div:nth-child(2){border-left:0}
+.pp-hero .dash-body>div:last-child{grid-column:auto;border-left:1px solid var(--line)}
+.pp-hero .donut-row{display:grid;gap:8px}
+/* 8. Smaller logos, more of them on screen */
+.pp-proof .marquee ul{gap:28px}
+.pp-proof .marquee img{max-width:84px;max-height:22px}
+/* 9. Footer: room between wrapped links */
+footer nav a{padding-block:7px;line-height:1.3}
+/* 10. ConnectID split bar */
+.split-bar{height:52px;font-size:12px;line-height:1.2}
+.split-bar span{padding:0 6px;text-align:center}
+}
