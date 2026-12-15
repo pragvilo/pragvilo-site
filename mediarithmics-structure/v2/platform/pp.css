@@ -363,3 +363,16 @@ ol{list-style:none;margin:0;padding:0}
   .chapters{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
   .chapter b{display:none}
 }
+
+/* Scene animation: each part enters in turn (250 ms each, staggered), bars grow, people light up. */
+@media(prefers-reduced-motion:no-preference){
+  .slide .anim{opacity:0}
+  .slide.play .anim{animation:pp-in .25s var(--ease-out) both;animation-delay:calc(var(--d) * var(--step,250ms))}
+  .slide .anim-w{transform:scaleX(0);transform-origin:left}
+  .slide.play .anim-w{animation:pp-grow .25s var(--ease-out) both;animation-delay:calc(var(--d) * var(--step,250ms))}
+  .slide.play .anim-c{animation:pp-fill .25s var(--ease) both;animation-delay:calc(var(--d) * var(--step,250ms) * .55)}
+  .player.is-paused .slide *{animation-play-state:paused!important}
+}
+@keyframes pp-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pp-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pp-fill{from{background:#D5DEEA;transform:scale(.7)}}

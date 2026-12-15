@@ -71,14 +71,28 @@
     const slides = [...pl.querySelectorAll('[data-slide]')];
     const chaps = [...pl.querySelectorAll('[data-chapter]')];
     const btn = pl.querySelector('[data-pause]');
-    const DUR = 5000;
+    const DUR = 6500;
+    /* Inside each scene, the parts build up one after another, like a screen recording */
+    const SEL = '.slide-title, .scene-art > *, .scene-art li, .scene-art .rule, .scene-art .rule-op, .chips-dark span, .sum span, .tree > b, .room > b, .flowmap > b, .cross .lock, .meter i, .people i.seen, .people i.caused';
+    const parts = slides.map((sl) => [...sl.querySelectorAll(SEL)]);
+    if (!calm) parts.forEach((list) => list.forEach((el, k) => {
+      el.classList.add(el.matches('.meter i') ? 'anim-w' : el.matches('.people i') ? 'anim-c' : 'anim');
+      el.style.setProperty('--d', k);
+    }));
+    const play = (i) => {
+      if (calm) return;
+      const sl = slides[i];
+      sl.style.setProperty('--step', Math.min(300, 3800 / parts[i].length) + 'ms');
+      sl.classList.remove('play'); void sl.offsetWidth; sl.classList.add('play');
+    };
     let cur = 0, t0 = performance.now(), paused = calm, held = 0, raf;
     const show = (i) => {
       cur = (i + slides.length) % slides.length; t0 = performance.now(); held = 0;
       slides.forEach((s, k) => { s.classList.toggle('is-on', k === cur); s.setAttribute('aria-hidden', String(k !== cur)); });
       chaps.forEach((c, k) => { c.classList.toggle('is-on', k === cur); c.classList.toggle('is-done', k < cur); c.style.removeProperty('--p'); });
+      play(cur);
     };
-    const setPaused = (p) => { if (!p && paused) t0 = performance.now() - held; paused = p; btn.classList.toggle('is-paused', p); btn.setAttribute('aria-label', p ? 'Play' : 'Pause'); };
+    const setPaused = (p) => { if (!p && paused) t0 = performance.now() - held; paused = p; pl.classList.toggle('is-paused', p); btn.classList.toggle('is-paused', p); btn.setAttribute('aria-label', p ? 'Play' : 'Pause'); };
     const tick = (now) => {
       if (!paused) {
         held = now - t0;
@@ -91,6 +105,7 @@
     chaps.forEach((c, k) => c.addEventListener('click', () => { show(k); }));
     setPaused(paused);
     /* Only runs while visible */
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) { t0 = performance.now() - held; raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf); }).observe(pl);
+    let seen = false;
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!seen) { seen = true; show(cur); } t0 = performance.now() - held; raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf); }).observe(pl);
   });
 })();
