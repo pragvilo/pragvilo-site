@@ -1614,3 +1614,10 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc-cid3 .is-web .sc-scr::after{left:-12%;right:-12%}
 .sc-cid3 .is-stb .sc-scr,.sc-cid3 .is-ctv .sc-scr{margin-inline:6%}
 @media(max-width:560px){.sc-cid3 .sc-devs{row-gap:24px}}
+/* 15/12: phone fixes for the storyboard videos */
+@media(max-width:760px){
+  .slide-title{display:block;text-align:center;text-wrap:balance}
+  .slide-title .dot{display:inline-block;vertical-align:.12em;margin-right:8px}
+  .cpv-ppl{max-width:calc(100% - 44px)}
+  .civ1 .civ-cap{white-space:nowrap;font-size:10px}
+}
