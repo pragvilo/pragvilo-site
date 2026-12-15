@@ -312,7 +312,10 @@
     };
   };
   const data = scenes.map((sc) => {
-    const parts = [...sc.querySelectorAll(PARTS)];
+    const story = sc.classList.contains('sc-story');
+    const feed = story ? [...sc.querySelectorAll('.sc-feed li')] : [];
+    const ids = story ? [...sc.querySelectorAll('.sc-ids2 li')] : [];
+    const parts = [...sc.querySelectorAll(PARTS)].filter((el) => !feed.includes(el) && !ids.includes(el));
     const lead = sc.querySelector('.sc-lead');
     const full = lead ? lead.textContent : '';
     if (lead) lead.setAttribute('aria-label', full);
@@ -325,7 +328,8 @@
       lis: [...sc.querySelectorAll('.sc-track li')],
       sparks: [...sc.querySelectorAll('.sc-spark path')],
       nums: [...sc.querySelectorAll('.sc-big,.sc-num')].map(num).filter(Boolean),
-      day: sc.querySelector('.sc-track.is-day'), timer: null, k: 0, story: sc.classList.contains('sc-story'),
+      day: sc.querySelector('.sc-track.is-day'), timer: null, k: 0, story, feed, ids, landed: 0,
+      tpn: sc.querySelector('.sc-tpn'), avatar: sc.querySelector('.sc-prof2 .ui-avatar'),
     };
   });
   const target = (d) => {
@@ -334,8 +338,25 @@
     const start = vh * 1.0, end = Math.min(vh * 0.34 - r.height / 2, vh * 1.0 - 1);
     return clamp((start - r.top) / Math.max(1, start - end));
   };
+  const pulse = (el) => { if (!el) return; el.classList.remove('is-hit'); void el.offsetWidth; el.classList.add('is-hit'); };
+  const paintStory = (d) => {
+    const p = d.shown;
+    let landed = 0;
+    d.feed.forEach((el, j) => {
+      const k = ease(clamp((p - 0.1 - j * 0.13) / 0.12));
+      el.style.opacity = k >= 1 ? '' : k;
+      el.style.transform = k >= 1 ? '' : `translateX(${-(1 - k) * 140}px)`;
+      if (k >= 1) landed++;
+      const id = d.ids[j];
+      if (id) { id.style.opacity = k >= 1 ? '' : 0.25 + k * 0.5; id.classList.toggle('is-on', k >= 1); }
+    });
+    if (landed > d.landed) { pulse(d.avatar); pulse(d.ids[landed - 1]); pulse(d.feed[landed - 1]); }
+    d.landed = landed;
+    if (d.tpn) { d.tpn.textContent = landed; const l = d.tpn.nextElementSibling; if (l) l.textContent = landed === 1 ? 'touchpoint' : 'touchpoints'; }
+  };
   const paint = (d) => {
-    const p = d.shown, n = d.parts.length, step = d.story ? 0.06 : Math.min(0.1, 0.55 / Math.max(1, n)), dur = d.story ? 0.2 : 0.4;
+    if (d.story) paintStory(d);
+    const p = d.shown, n = d.parts.length, step = d.story ? 0.64 : Math.min(0.1, 0.55 / Math.max(1, n)), dur = d.story ? 0.14 : 0.4;
     d.parts.forEach((el, i) => {
       const k = ease(clamp((p - i * step) / dur));
       el.style.opacity = k >= 1 ? '' : k;
@@ -350,7 +371,7 @@
     const c = d.story ? ease(clamp((p - 0.9) / 0.1)) : ease(clamp((p - 0.2) / 0.75));
     d.nums.forEach((f) => f(c));
     if (d.lead) {
-      const t = d.story ? clamp((p - 0.6) / 0.28) : clamp((p - 0.05) / 0.8), chars = Math.round(d.full.length * t);
+      const t = d.story ? clamp((p - 0.7) / 0.2) : clamp((p - 0.05) / 0.8), chars = Math.round(d.full.length * t);
       d.lead.textContent = d.full.slice(0, chars);
       d.lead.classList.toggle('is-typing', chars < d.full.length);
     }
@@ -371,7 +392,7 @@
     data.forEach((d) => {
       const t = target(d), diff = t - d.shown;
       if (Math.abs(diff) < 0.002) { if (d.shown !== t) { d.shown = t; paint(d); } return; }
-      d.shown = d.story ? Math.min(t, d.shown + dt / 5.5) : d.shown + diff * pull; moving = true; paint(d);
+      d.shown = d.story ? Math.min(t, d.shown + dt / 6.5) : d.shown + diff * pull; moving = true; paint(d);
     });
     if (moving) raf = requestAnimationFrame(frame); else last = 0;
   };
