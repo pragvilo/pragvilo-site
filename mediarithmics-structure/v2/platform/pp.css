@@ -929,3 +929,16 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc:not(.is-armed) .sc-card{transition:border-color .2s,transform .2s var(--ease-out)}
 .sc:not(.is-armed) .sc-card:hover{border-color:var(--accent);transform:translateY(-2px)}
 }
+
+/* 15/12: wide progress lines get an icon per step and more presence; billing figures larger */
+.sc-track li>.sc-tile{margin-bottom:14px}
+.sc-track li:has(>.sc-tile)::before{top:62px}
+.sc-track b{font-size:16px}
+.sc-track span:not(.sc-dot):not(.sc-tile){font-size:14px}
+.sc-track li.is-end>.sc-tile{background:var(--navy);color:var(--white)}
+.sc-split2 i{height:16px}
+.sc-split2 span{font-size:15px;font-weight:600}
+@media(max-width:560px){
+.sc-track li>.sc-tile{display:none}
+.sc-track li:has(>.sc-tile)::before{top:9px}
+}
