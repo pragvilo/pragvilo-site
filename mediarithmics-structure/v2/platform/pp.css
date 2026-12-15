@@ -1020,3 +1020,15 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc-stage .sc-cols-mini i:last-child{opacity:1}
 .sc-stage .sc-mini .sc-ico svg{width:18px;height:18px}
 @media(max-width:900px){.sc-bus{gap:12px}.sc-bus i{display:none}}
+/* 15/12: pipeline lighter: name + one visual per step, no captions */
+.sc-stage .sc-mini{margin-top:14px;min-height:44px;justify-content:center;gap:8px}
+.sc-fan{display:grid;grid-template-columns:repeat(2,auto);gap:4px}
+.sc-arr{width:22px;height:1px;background:var(--wire);position:relative}
+.sc-arr::after{content:"";position:absolute;right:-1px;top:-3.5px;border:3.5px solid transparent;border-left:6px solid var(--wire)}
+.sc-stage .ui-avatar{width:34px;height:34px;font-size:12px}
+.sc-dots{display:grid;grid-template-columns:repeat(6,10px);gap:5px}
+.sc-dots i{width:10px;height:10px;border:1px solid var(--line-strong)}
+.sc-dots i.on{background:var(--accent);border-color:var(--accent)}
+.sc-stage .sc-cols-mini{height:38px}
+.sc-stage .sc-cols-mini i{width:11px}
+.sc-stack{margin-top:14px}
