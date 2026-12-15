@@ -332,6 +332,7 @@
       tpn: sc.querySelector('.sc-tpn'), avatar: sc.querySelector('.sc-prof2 .ui-avatar'),
       venn: sc.querySelector('.sc-venn'),
       segs: [...sc.querySelectorAll('.sc-seg')],
+      crowd: sc.querySelector('.sc-crowd'),
       prows: [...sc.querySelectorAll('.sc-prow')], rbar: sc.querySelector('.sc-rbar2 i'),
       cid: sc.querySelector('.sc-cid'), reach: sc.querySelector('.sc-reach'), sw: sc.querySelector('.sc-sw'),
     };
@@ -397,6 +398,7 @@
       el.style.transform = k >= 1 ? '' : el.dataset.i ? `scale(${k})` : `scaleX(${k})`;
       el.style.opacity = k > 0 ? '' : 0;
     });
+    if (d.crowd) for (let i = 0; i < 5; i++) d.sc.classList.toggle('on-' + i, p > 0.08 + i * 0.17);
     if (d.prows.length) {
       const lv = [0.08, 0.18, 0.34, 0.6, 1];
       let reach = 0;
