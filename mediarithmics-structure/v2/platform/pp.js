@@ -331,7 +331,7 @@
   const target = (d) => {
     if (d.sc.closest('.pp-hero')) return 1; /* the top illustration builds on arrival */
     const r = d.sc.getBoundingClientRect(), vh = innerHeight;
-    const start = vh * 0.98, end = Math.min(vh * 0.42 - r.height / 2, vh * 0.98 - 1);
+    const start = vh * 1.0, end = Math.min(vh * 0.34 - r.height / 2, vh * 1.0 - 1);
     return clamp((start - r.top) / Math.max(1, start - end));
   };
   const paint = (d) => {
@@ -357,7 +357,7 @@
     const done = p > 0.995;
     d.sc.classList.toggle('is-in', done);
     if (d.day) {
-      if (done && !d.timer) d.timer = setInterval(() => { const li = [...d.day.children]; li.forEach((x) => x.classList.remove('is-hot')); li[d.k++ % li.length].classList.add('is-hot'); }, 2200);
+      if (done && !d.timer) d.timer = setInterval(() => { const li = [...d.day.children]; li.forEach((x) => x.classList.remove('is-hot')); li[d.k++ % li.length].classList.add('is-hot'); }, 2800);
       if (!done && d.timer) { clearInterval(d.timer); d.timer = null; d.day.querySelectorAll('.is-hot').forEach((x) => x.classList.remove('is-hot')); }
     }
   };
@@ -366,7 +366,7 @@
     raf = 0;
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
     last = now;
-    const pull = 1 - Math.exp(-dt / 0.45); /* time-based smoothing: same pace whatever the screen's frame rate */
+    const pull = 1 - Math.exp(-dt / 0.65); /* time-based smoothing: same pace whatever the screen's frame rate */
     let moving = false;
     data.forEach((d) => {
       const t = target(d), diff = t - d.shown;
