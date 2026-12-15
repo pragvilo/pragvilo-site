@@ -460,3 +460,8 @@ ol{list-style:none;margin:0;padding:0}
 .case-art{min-height:200px;border:1px dashed var(--line-strong);background:radial-gradient(circle,var(--line) 1px,transparent 1.2px) 0 0/16px 16px,var(--white)}
 .case-art b{font-size:clamp(20px,2vw,26px)}
 @media(max-width:1000px){.case-art{min-height:150px}}
+
+/* 15/12: logo rows in "Built to connect", figures to confirm in yellow */
+.logo-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;min-height:56px;margin-top:14px}
+.logo-row img{width:auto;max-width:96px;max-height:22px;object-fit:contain;filter:grayscale(1);opacity:.75}
+mark.tbc{padding:0 .1em;border-radius:4px;background:#FFF6CC;color:inherit}
