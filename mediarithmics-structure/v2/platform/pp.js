@@ -296,7 +296,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const scenes = [...document.querySelectorAll('.sc')];
   if (!scenes.length) return;
-  const PARTS = '.sc-card,.sc-dark,.sc-track li,.sc-chain>div,.sc-bars li,.sc-meet,.sc-split2>div,.sc-note,.sc-legend li,.sc-ids li,.sc-stack li';
+  const PARTS = '.sc-card,.sc-dark,.sc-track li,.sc-chain>div,.sc-bars li,.sc-meet,.sc-split2>div,.sc-note,.sc-legend li,.sc-ids li,.sc-stack li,.sc-core,.sc-node,.sc-sat';
   const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const ease = (v) => 1 - Math.pow(1 - v, 3);
   const num = (el) => {

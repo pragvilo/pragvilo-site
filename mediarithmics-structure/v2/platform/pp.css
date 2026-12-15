@@ -1032,3 +1032,37 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc-stage .sc-cols-mini{height:38px}
 .sc-stage .sc-cols-mini i{width:11px}
 .sc-stack{margin-top:14px}
+
+/* 15/12: Integrated and Composable as a loop (replaces the block pipeline) */
+.sc-wide{max-width:760px}
+.sc-loop{position:relative;width:100%;max-width:600px;margin:8px auto 0;aspect-ratio:560/420}
+.sc-loop svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sc-ring{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--cp,1))}
+.sc-api{fill:none;stroke:var(--line-strong);stroke-width:1;stroke-dasharray:.012 .01;opacity:var(--cp,1)}
+.sc-spoke{stroke:var(--line-strong);stroke-width:1;stroke-dasharray:3 4;opacity:var(--cp,1)}
+.sc-tip{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:var(--cp,1)}
+.sc-orbit{display:none;transform-box:view-box;transform-origin:280px 210px}
+.sc-orbit rect{fill:var(--accent)}
+.sc.is-in .sc-orbit{display:block;animation:sc-orbit 9s linear infinite}
+@keyframes sc-orbit{to{transform:rotate(360deg)}}
+.sc-core,.sc-node,.sc-sat,.sc-apil{position:absolute;translate:-50% -50%}
+.sc-core{left:50%;top:50%;display:grid;justify-items:center;gap:6px;text-align:center}
+.sc-core small{font-size:12px;font-weight:600;color:var(--navy);white-space:nowrap}
+.sc-node{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;background:var(--white);border:1px solid var(--edge);border-radius:999px;font-size:15px;font-weight:600;color:var(--navy);white-space:nowrap}
+.sc-node .sq{width:9px;height:9px}
+.sc-sat{max-width:120px;padding:5px 10px;background:var(--surface);border:1px dashed var(--line-strong);border-radius:8px;font-size:12px;font-weight:500;line-height:1.3;color:var(--navy);text-align:center}
+.sc-apil{padding:0 8px;background:var(--white);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-2);white-space:nowrap}
+@media(max-width:560px){
+.sc-node{padding:5px 9px;font-size:12px;gap:5px}
+.sc-sat{max-width:84px;padding:4px 6px;font-size:10px}
+.sc-core small{display:none}
+.sc-loop .ui-avatar{width:30px;height:30px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.sc.is-in .sc-orbit{display:none;animation:none}}
+.sc-stack-sm{display:none}
+@media(max-width:560px){
+.sc-loop .sc-sat{display:none}
+.sc-loop{margin-inline:-6px;width:calc(100% + 12px)}
+.sc-stack-sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.sc-stack-sm li{font-size:12px;padding:7px 6px}
+}
