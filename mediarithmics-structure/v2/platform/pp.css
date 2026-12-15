@@ -381,16 +381,12 @@ ol{list-style:none;margin:0;padding:0}
 .pp-ai{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:10px 14px;border:1px solid var(--cyan);border-radius:10px;background:rgba(0,161,223,.14);color:var(--white);font-size:15px;font-weight:500}
 .pp-ai span{color:var(--cyan)}
 .pp-proof{padding-block:clamp(40px,5vw,64px)}
-.pp-proof .marquee{margin-top:18px}
 .pp-quote{display:grid;justify-items:start;gap:18px;max-width:860px;margin:clamp(32px,4vw,48px) auto 0;padding:clamp(24px,3vw,40px)}
 .pp-quote img{height:24px;width:auto}
 .pp-quote blockquote{margin:0;font-size:clamp(19px,1.8vw,24px);line-height:1.4;letter-spacing:-.01em}
 .pp-quote figcaption{display:grid;gap:4px;font-size:14px;color:var(--text-2)}
 .pp-quote figcaption b{color:var(--text);font-size:15px}
 .pp-quote .text-link{margin-top:10px}
-.pp-proof .marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.pp-proof .marquee ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-inline:8%;gap:clamp(36px,4vw,64px)}
-.pp-proof .marquee ul::-webkit-scrollbar{display:none}
 
 /* Closer to the homepage (15/12, review points 5 to 9) */
 /* 6. One title style: the homepage hero, second line in cyan */
@@ -518,8 +514,6 @@ mark.tbc{padding:0 .1em;border-radius:4px;background:#FFF6CC;color:inherit}
 .pp-hero .dash-body>div:last-child{grid-column:auto;border-left:1px solid var(--line)}
 .pp-hero .donut-row{display:grid;gap:8px}
 /* 8. Smaller logos, more of them on screen */
-.pp-proof .marquee ul{gap:28px}
-.pp-proof .marquee img{max-width:84px;max-height:22px}
 /* 9. Footer: room between wrapped links */
 footer nav a{padding-block:7px;line-height:1.3}
 /* 10. ConnectID split bar */
@@ -530,3 +524,7 @@ footer nav a{padding-block:7px;line-height:1.3}
 /* 15/12: plain grey behind illustrations, no dot grid */
 .art-frame,.stage{background:var(--surface)}
 .case-art{background:var(--surface)}
+
+/* 15/12: logo strip identical to the homepage; only the top spacing differs (no card overlapping it) */
+.pp-logos{padding-block:clamp(36px,4vw,56px) clamp(16px,2vw,28px)}
+.pp-proof{padding-top:clamp(24px,3vw,40px)}

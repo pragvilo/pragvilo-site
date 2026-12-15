@@ -2,6 +2,14 @@
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Customers: the logo line is doubled and scrolls. Left static with reduced motion (as on the homepage). */
+  const marquee = document.querySelector('[data-marquee]');
+  if (marquee && !calm) {
+    const list = marquee.querySelector('ul');
+    [...list.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; }); list.appendChild(c); });
+    marquee.classList.add('is-live');
+  }
+
   /* Menu: sub-menus open on click, close on Escape or outside click */
   const nav = document.getElementById('navigation');
   const toggle = document.querySelector('.menu-toggle');
