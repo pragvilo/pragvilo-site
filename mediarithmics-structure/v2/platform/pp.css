@@ -408,3 +408,36 @@ ol{list-style:none;margin:0;padding:0}
   .stage{aspect-ratio:1/1}
   .pp-actions .button{flex:1 1 100%;justify-content:center}
 }
+
+/* Graphic pass after the second review (15/12) */
+/* 3. Each page carries its product colour, as the product cards do on the homepage */
+.pp .tile,.pp .deploy,.pp .case,.pp .pp-quote,.pp .art-frame,.pp .phases .card,.pp .apps .card,.pp .connect .card,.pp .stage{border-top:3px solid var(--accent)}
+.pp .stat{--accent-line:var(--accent)}
+.pp .stat:not([style]){border-top-color:var(--accent)}
+.pp-hero .pp-eyebrow{color:var(--accent)}
+/* 4. Diagram frames: dotted surface and a header label, like the homepage panels */
+.art-frame{position:relative;padding:0 0 4px;background:radial-gradient(60% 70% at 50% 50%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 72%),radial-gradient(circle,var(--line) 1px,transparent 1.2px) 0 0/16px 16px,var(--surface)}
+.art-head{display:flex;align-items:center;gap:10px;margin:0;padding:18px 20px 4px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text)}
+.art-head .sq{width:9px;height:9px;background:var(--accent)}
+.art-head span{margin-left:auto;font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--text-2)}
+.stack-diagram.art-frame{padding:0 20px 20px}.stack-diagram .art-head{padding-inline:0}
+.timeline::before{top:62px;height:2px;background:var(--line-strong)}
+.timeline .ring{width:18px;height:18px;border-width:4px}
+.timeline b{font-size:12px}.timeline span{font-size:14px;color:var(--text)}
+.tables{display:grid;gap:5px;font-size:13px;font-weight:600}
+.tables li{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--white)}
+.tables li::before{content:"";width:8px;height:8px;background:var(--navy)}
+.tables.live li::before{background:var(--cyan)}
+/* 5. Hero decoration from the homepage */
+.pp-hero{background:url(/mediarithmics-structure/assets/gen/deco-dark-tr.svg) right top/auto 260px no-repeat,linear-gradient(180deg,#08254D,#021035)}
+/* 6. Section titles: left-aligned, one weight, as on the homepage */
+.pp-head.is-centred{justify-items:start;text-align:left}
+.pp-section h2 .light,.case-body h3 .light,.closing h2 .light{font-weight:inherit}
+.pp-section h2 .light{display:inline}
+/* 7. Navy section: white cards keep dark text */
+.pp-section.dark .pp-head p{color:var(--on-dark-2)}
+/* 8. Quote card header, as on the homepage testimonies */
+.pp-quote{--qp:clamp(24px,3vw,40px);overflow:hidden}
+.pp-quote-art{display:flex;align-items:center;justify-content:space-between;align-self:stretch;justify-self:stretch;height:clamp(110px,9vw,140px);margin:calc(var(--qp) * -1) calc(var(--qp) * -1) 4px;padding-left:var(--qp);background:var(--mist)}
+.pp-quote-art img{height:24px;width:auto}
+.pp-quote-art .ill{height:100%;mix-blend-mode:multiply}
