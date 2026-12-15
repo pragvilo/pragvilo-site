@@ -582,3 +582,79 @@ footer nav a{padding-block:7px;line-height:1.3}
 .contact-aside .pp-quote-art{height:84px}
 .contact-aside .pp-quote blockquote{font-size:17px;line-height:1.45}
 }
+
+/* 15/12: illustrations as fragments of the product screen (Navigator), one look for every page */
+.ui{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--text);font-size:14px;line-height:1.35;text-align:left;overflow:hidden}
+.ui-bar{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--surface);font-size:13px;color:var(--text-2)}
+.ui-mark{flex:none;width:8px;height:8px;background:var(--accent)}
+.ui-crumbs{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ui-crumbs b{color:var(--text);font-weight:600}
+.ui-tag{margin-left:auto;flex:none;font-size:12px;color:var(--text-2)}
+.ui-body{display:grid;gap:14px;padding:16px}
+.ui-table{display:grid}
+.ui-tr{display:grid;grid-template-columns:var(--cols);gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.ui-th{padding-top:0;border-top:0;font-size:12px;color:var(--text-2)}
+.ui-td{min-width:0}
+.ui-td b{font-weight:600}
+.ui-td small{display:block;font-size:12px;color:var(--text-2)}
+.ui-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:600;color:var(--text-2);white-space:nowrap}
+.ui-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line-strong)}
+.ui-pill.ok{color:var(--text)}.ui-pill.ok::before{background:var(--navy)}
+.ui-pill.live{color:var(--text);border-color:var(--accent)}.ui-pill.live::before{background:var(--accent)}
+.ui-meter{display:block;height:6px;border-radius:3px;background:var(--surface)}
+.ui-meter i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+.ui-btn{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:6px;background:var(--navy);color:var(--white);font-size:13px;font-weight:600;white-space:nowrap}
+.ui-btn.ghost{background:none;border:1px solid var(--line-strong);color:var(--text)}
+.ui-profile{display:flex;align-items:center;gap:12px}
+.ui-profile>div{min-width:0;flex:1}
+.ui-profile b{display:block;font-size:16px}
+.ui-profile small{color:var(--text-2);font-size:13px}
+.ui-avatar{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--white);font-size:14px;font-weight:600}
+.ui-assist{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ui-assist-q{display:flex;align-items:flex-start;gap:10px;margin:0;padding:12px 14px;background:var(--surface)}
+.ui-assist-q .ui-mark{margin-top:6px}
+.ui-assist-a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;font-size:13px;color:var(--text-2)}
+.ui-assist-a b{color:var(--text)}
+.ui-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ui-chip{padding:4px 10px;border:1px solid var(--line);border-radius:6px;font-size:13px}
+.ui-chip.on{border-color:var(--navy);font-weight:600}
+.ui-count{margin-left:auto;font-size:12px;color:var(--text-2)}
+.ui-parties{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px}
+.ui-parties>div{display:grid;gap:2px;align-content:start;padding:12px;border:1px solid var(--line);border-radius:10px}
+.ui-parties small,.ui-kpis small{font-size:12px;color:var(--text-2)}
+.ui-parties b,.ui-kpis b{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.ui-parties span,.ui-kpis span{font-size:12px;color:var(--text-2)}
+.ui-overlap{border-color:var(--accent)!important}
+.ui-overlap .ui-meter{margin:6px 0 2px}
+.ui-checks{display:grid;gap:8px;font-size:13px}
+.ui-checks li{display:flex;align-items:center;gap:10px}
+.ui-checks .ui-pill{min-width:52px;justify-content:center}
+.ui-file{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.ui-file>div{flex:1;min-width:0}
+.ui-file b{display:block;font-size:14px}
+.ui-file small{font-size:12px;color:var(--text-2)}
+.ui-fileicon{flex:none;width:26px;height:32px;border:1.5px solid var(--navy);border-radius:3px 9px 3px 3px}
+.ui-split{display:flex;gap:3px;height:12px}
+.ui-split i{border-radius:3px;background:var(--line-strong)}
+.ui-split i+i{background:var(--accent)}
+.ui-key{display:inline-block;width:9px;height:9px;margin-right:8px;background:var(--line-strong)}
+.ui-key.on{background:var(--accent)}
+.ui-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ui-kpis>div{display:grid;gap:2px;padding:12px;border:1px solid var(--line);border-radius:10px}
+/* in the hero the window sits on navy; in cards it sits flat */
+.pp-hero .ui{border-color:transparent}
+.ui-flat{border-radius:10px}
+.deploy .ui{margin-bottom:18px}
+.pp-section.dark .ui{border-color:transparent}
+@media(max-width:560px){
+.ui-body{padding:12px}
+.ui-hide-sm{display:none}
+.ui-tr{grid-template-columns:var(--cols-sm,var(--cols))}
+.ui-parties,.ui-kpis{grid-template-columns:1fr 1fr}
+.ui-parties .ui-overlap,.ui-kpis>div:first-child{grid-column:1/-1}
+.ui-count{margin-left:0;flex-basis:100%}
+}
+@media(max-width:560px){
+.ui-parties .ui-overlap{grid-row:2}
+.ui-tr{gap:8px}
+}
