@@ -552,3 +552,14 @@ footer nav a{padding-block:7px;line-height:1.3}
 .cf-done h2{font-size:clamp(26px,3vw,36px)}
 .cf-done p{margin:8px 0 20px;color:var(--text-2)}
 @media(max-width:560px){.cf-grid{grid-template-columns:1fr}.cf-captcha{grid-template-columns:1fr 90px}.cf-captcha>label{grid-column:1/-1}.cf-submit{width:100%}}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:clamp(24px,3vw,40px);align-items:start}
+.contact-form,.cf-done{max-width:none}
+.contact-aside{display:grid;gap:16px}
+.contact-aside .pp-quote{margin:0}
+.contact-card{padding:20px 22px}
+.contact-card h2{font-size:18px;font-weight:600}
+.contact-card p{margin:6px 0 14px;font-size:15px;color:var(--text-2)}
+.contact-card .button{border:1px solid var(--navy);color:var(--navy);background:var(--white)}
+.cf-error a,.cf-note a{color:inherit;text-decoration:underline}
+.cf-note mark.tbc{display:inline;padding:1px 4px}
+@media(max-width:900px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
