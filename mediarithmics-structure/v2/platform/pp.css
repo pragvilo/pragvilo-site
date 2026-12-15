@@ -787,3 +787,29 @@ footer nav a{padding-block:7px;line-height:1.3}
 }
 .sc-icons{flex-wrap:wrap}
 @media(max-width:560px){.sc-icons span{flex-basis:100%}}
+
+/* 15/12 fourth pass: connectors between cards, Cockpit comparison */
+.sc-branch,.sc-merge{position:relative}
+.sc-branch{margin-top:20px}
+.sc-branch::before,.sc-merge::before{content:"";position:absolute;left:25%;right:25%;height:20px;border:2px solid var(--edge)}
+.sc-branch::before{top:-20px;border-bottom:0;border-radius:10px 10px 0 0}
+.sc-branch::after,.sc-merge::after{content:"";position:absolute;left:calc(50% - 1px);width:2px;height:14px;background:var(--edge)}
+.sc-branch::after{top:-34px}
+.sc-merge{margin-bottom:20px}
+.sc-merge::before{bottom:-20px;border-top:0;border-radius:0 0 10px 10px}
+.sc-merge::after{bottom:-34px}
+.sc-brief{position:relative}
+.sc-brief::after{content:"";position:absolute;right:25%;bottom:-15px;width:2px;height:14px;background:var(--edge)}
+.sc-ck{grid-template-columns:.8fr 1.2fr}
+.sc-vs{display:grid;gap:10px;padding:0;margin:8px 0 0;list-style:none}
+.sc-vs li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:13px;color:var(--text-2)}
+.sc-vs i{grid-column:1;display:block;height:10px;border-radius:5px;background:var(--line-strong)}
+.sc-vs li:first-child i{background:var(--accent)}
+.sc-vs b{grid-column:2;grid-row:1/span 2;align-self:end;font-size:15px;color:var(--text)}
+@media(max-width:560px){.sc-ck{grid-template-columns:1fr}}
+@media(max-width:560px){
+.sc-hero>.sc-cols:not(.sc-ck){grid-template-columns:1fr}
+.sc-brief::after{right:calc(50% - 1px)}
+.sc-chip{width:auto}
+.sc-icons span{flex-basis:auto}
+}
