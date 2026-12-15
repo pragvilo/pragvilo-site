@@ -1476,3 +1476,32 @@ footer nav a{padding-block:7px;line-height:1.3}
 @media(max-width:600px){.dcv1 .dcv-row{grid-template-columns:70px 1fr 32px;gap:6px}.dcv-chips span{font-size:11px;padding:6px 7px}.dcv-it{font-size:11px;padding:6px 7px;white-space:normal}.dcv3{gap:8px}.dcv-wall{width:22px}}
 @media(prefers-reduced-motion:reduce){.slide.play .dcv *,.slide.play .dcv *::after{animation:none!important}}
 .dcv{--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
+
+/* 15/12: Cockpit video, real motion per scene (final state is the default; reduced motion shows it directly) */
+.cpv{display:grid;gap:14px;font-size:13px;color:var(--navy);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
+.cpv-row{display:grid;gap:6px;position:relative}
+.cpv-lab{font-size:11.5px;font-weight:700;color:var(--text-2)}
+.cpv-ppl{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;max-width:300px}
+.cpv-ppl i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.cpv-ppl i.seen{background:color-mix(in srgb,var(--navy) 45%,var(--white))}
+.cpv-ppl i.caused{background:var(--green)}
+.cpv-plus{position:absolute;right:0;bottom:2px;font-size:22px;color:var(--green)}
+.slide.play .cpv1 .cpv-ppl i.seen{animation:dcv-on .35s var(--ease-out) both;animation-delay:calc(.6s + var(--k) * 90ms)}
+.slide.play .cpv1 .is-b .cpv-ppl i.seen{animation-delay:calc(1.4s + var(--k) * 90ms)}
+.slide.play .cpv1 .cpv-ppl i.caused{animation:cpv-caused .5s var(--ease-out) both;animation-delay:calc(2.5s + (var(--k) - 6) * 160ms)}
+.slide.play .cpv1 .cpv-plus{animation:dcv-pop .45s var(--ease-out) both;animation-delay:3.5s}
+@keyframes cpv-caused{0%{background:var(--line);transform:scale(.7)}60%{background:var(--green);transform:scale(1.25)}100%{transform:none}}
+
+.cpv2{justify-items:center}
+.cpv-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.cpv-chips span{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-weight:600;font-size:12.5px}
+.cpv-chips span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.cpv-bar{display:grid;grid-template-columns:repeat(4,1fr);width:100%;height:10px;border-radius:999px;overflow:hidden;background:var(--line)}
+.cpv-bar i{background:var(--c);transform-origin:left}
+.cpv-res{margin:0;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700}
+.slide.play .cpv2 .cpv-chips span{animation:dcv-t .45s var(--ease-out) both;animation-delay:calc(.5s + var(--k) * 180ms)}
+.slide.play .cpv2 .cpv-bar i{animation:dcv-drop2 .5s var(--ease-in-out) both;animation-delay:calc(1.6s + var(--k) * 300ms)}
+.slide.play .cpv2 .cpv-res{animation:dcv-pop .45s var(--ease-out) both;animation-delay:3s}
+@keyframes dcv-drop2{from{transform:scaleX(0)}to{transform:none}}
+@media(max-width:600px){.cpv-chips span{font-size:11px;padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.slide.play .cpv *{animation:none!important}}
