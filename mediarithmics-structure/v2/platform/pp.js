@@ -296,7 +296,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const scenes = [...document.querySelectorAll('.sc')];
   if (!scenes.length) return;
-  const PARTS = '.sc-card,.sc-dark,.sc-track li,.sc-chain>div,.sc-bars li,.sc-meet,.sc-split2>div,.sc-note,.sc-legend li';
+  const PARTS = '.sc-card,.sc-dark,.sc-track li,.sc-chain>div,.sc-bars li,.sc-meet,.sc-split2>div,.sc-note,.sc-legend li,.sc-ids li';
   const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const ease = (v) => 1 - Math.pow(1 - v, 3);
   const num = (el) => {
@@ -325,19 +325,19 @@
       lis: [...sc.querySelectorAll('.sc-track li')],
       sparks: [...sc.querySelectorAll('.sc-spark path')],
       nums: [...sc.querySelectorAll('.sc-big,.sc-num')].map(num).filter(Boolean),
-      day: sc.querySelector('.sc-track.is-day'), timer: null, k: 0,
+      day: sc.querySelector('.sc-track.is-day'), timer: null, k: 0, story: sc.classList.contains('sc-story'),
     };
   });
   const target = (d) => {
-    if (d.sc.closest('.pp-hero')) return 1; /* the top illustration builds on arrival */
+    if (d.sc.closest('.pp-hero')) return 1; /* the top illustration builds on arrival, as a timed story */
     const r = d.sc.getBoundingClientRect(), vh = innerHeight;
     const start = vh * 1.0, end = Math.min(vh * 0.34 - r.height / 2, vh * 1.0 - 1);
     return clamp((start - r.top) / Math.max(1, start - end));
   };
   const paint = (d) => {
-    const p = d.shown, n = d.parts.length, step = Math.min(0.1, 0.55 / Math.max(1, n));
+    const p = d.shown, n = d.parts.length, step = d.story ? 0.06 : Math.min(0.1, 0.55 / Math.max(1, n)), dur = d.story ? 0.2 : 0.4;
     d.parts.forEach((el, i) => {
-      const k = ease(clamp((p - i * step) / 0.4));
+      const k = ease(clamp((p - i * step) / dur));
       el.style.opacity = k >= 1 ? '' : k;
       el.style.transform = k >= 1 ? '' : `translateY(${(1 - k) * 18}px)`;
     });
@@ -347,10 +347,10 @@
     d.lis.forEach((el, j) => el.style.setProperty('--lp', clamp((p - 0.25 - j * 0.12) / 0.22)));
     d.sc.style.setProperty('--cp', clamp((p - 0.35) / 0.25));
     d.sparks.forEach((el) => { el.style.strokeDasharray = 1; el.style.strokeDashoffset = 1 - ease(clamp((p - 0.4) / 0.5)); });
-    const c = ease(clamp((p - 0.2) / 0.75));
+    const c = d.story ? ease(clamp((p - 0.9) / 0.1)) : ease(clamp((p - 0.2) / 0.75));
     d.nums.forEach((f) => f(c));
     if (d.lead) {
-      const t = clamp((p - 0.05) / 0.8), chars = Math.round(d.full.length * t);
+      const t = d.story ? clamp((p - 0.6) / 0.28) : clamp((p - 0.05) / 0.8), chars = Math.round(d.full.length * t);
       d.lead.textContent = d.full.slice(0, chars);
       d.lead.classList.toggle('is-typing', chars < d.full.length);
     }
@@ -371,7 +371,7 @@
     data.forEach((d) => {
       const t = target(d), diff = t - d.shown;
       if (Math.abs(diff) < 0.002) { if (d.shown !== t) { d.shown = t; paint(d); } return; }
-      d.shown += diff * pull; moving = true; paint(d);
+      d.shown = d.story ? Math.min(t, d.shown + dt / 5.5) : d.shown + diff * pull; moving = true; paint(d);
     });
     if (moving) raf = requestAnimationFrame(frame); else last = 0;
   };
