@@ -296,7 +296,7 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const scenes = [...document.querySelectorAll('.sc')];
   if (!scenes.length) return;
-  const PARTS = '.sc-prow,.sc-wlist li,.sc-fh>div,.sc-card,.sc-dark,.sc-track li,.sc-chain>div,.sc-bars li,.sc-meet,.sc-split2>div,.sc-note,.sc-legend li,.sc-ids li,.sc-feed li,.sc-stack li,.sc-core,.sc-node,.sc-sat';
+  const PARTS = '.sc-wlist li,.sc-fh>div,.sc-card,.sc-dark,.sc-track li,.sc-chain>div,.sc-bars li,.sc-meet,.sc-split2>div,.sc-note,.sc-legend li,.sc-ids li,.sc-feed li,.sc-stack li,.sc-core,.sc-node,.sc-sat';
   const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const ease = (v) => 1 - Math.pow(1 - v, 3);
   const num = (el) => {
@@ -332,6 +332,7 @@
       tpn: sc.querySelector('.sc-tpn'), avatar: sc.querySelector('.sc-prof2 .ui-avatar'),
       venn: sc.querySelector('.sc-venn'),
       segs: [...sc.querySelectorAll('.sc-seg')],
+      prows: [...sc.querySelectorAll('.sc-prow')], rbar: sc.querySelector('.sc-rbar2 i'),
       cid: sc.querySelector('.sc-cid'), reach: sc.querySelector('.sc-reach'), sw: sc.querySelector('.sc-sw'),
     };
   });
@@ -396,6 +397,19 @@
       el.style.transform = k >= 1 ? '' : el.dataset.i ? `scale(${k})` : `scaleX(${k})`;
       el.style.opacity = k > 0 ? '' : 0;
     });
+    if (d.prows.length) {
+      const lv = [0.08, 0.18, 0.34, 0.6, 1];
+      let reach = 0;
+      d.prows.forEach((el, i) => {
+        const k = ease(clamp((p - 0.06 - i * 0.16) / 0.12));
+        el.style.opacity = k >= 1 ? '' : 0.15 + 0.85 * k;
+        el.style.transform = k >= 1 ? '' : `translateY(${(1 - k) * 10}px)`;
+        if (k >= 1 && !el.classList.contains('is-on')) { el.classList.add('is-on'); pulse(el); }
+        if (k < 1) el.classList.remove('is-on');
+        reach += (lv[i] - (lv[i - 1] || 0)) * k;
+      });
+      if (d.rbar) d.rbar.style.transform = reach >= 0.999 ? '' : `scaleX(${reach})`;
+    }
     d.lis.forEach((el, j) => el.style.setProperty('--lp', clamp((p - 0.25 - j * 0.12) / 0.22)));
     d.sc.style.setProperty('--cp', clamp((p - 0.35) / 0.25));
     d.sparks.forEach((el) => { el.style.strokeDasharray = 1; el.style.strokeDashoffset = 1 - ease(clamp((p - 0.4) / 0.5)); });
