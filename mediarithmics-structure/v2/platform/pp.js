@@ -372,7 +372,7 @@
       if (d.reach) d.reach.style.setProperty('--rb', ease(clamp((p - 0.3) / 0.6)));
     }
     if (d.venn) {
-      const m = ease(clamp((p - 0.08) / 0.5));
+      const t = clamp((p - 0.08) / 0.5), m = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; /* ease-in-out: on-screen movement */
       d.venn.querySelectorAll('.va').forEach((c) => c.setAttribute('cx', (145 + 80 * m).toFixed(1)));
       d.venn.querySelectorAll('.vb').forEach((c) => c.setAttribute('cx', (390 - 80 * m).toFixed(1)));
       d.venn.style.setProperty('--vx', clamp((m - 0.55) / 0.45));

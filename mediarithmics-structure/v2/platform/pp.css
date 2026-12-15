@@ -1386,3 +1386,11 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc-cid3 .is-ctv .sc-scr::after{content:"";position:absolute;left:46%;right:46%;bottom:-11px;height:9px;background:var(--dev)}
 .sc-cid3 .is-ctv .sc-scr::before{content:"";position:absolute;left:30%;right:30%;bottom:-13px;height:3px;border-radius:2px;background:var(--dev)}
 .sc-cid3 .sc-scr::before,.sc-cid3 .sc-scr::after{transition:background-color .3s var(--ease-out)}
+
+/* 15/12: Data Collaboration hero: the meeting moment. Circles slide with ease-in-out, the overlap lights, a lens-shaped halo breathes out */
+.sc-vglow{fill:var(--accent);opacity:0;transform-box:view-box;transform-origin:260px 140px;pointer-events:none}
+.sc-venn.is-met .sc-vglow{animation:sc-vglow 3.2s var(--ease-out) .25s infinite}
+@keyframes sc-vglow{0%{opacity:.45;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.32)}}
+.sc-venn.is-met .sc-vx{animation:sc-met .9s var(--ease-out)}
+.sc-vl.is-x{transition:scale .4s var(--ease-out)}
+@media(prefers-reduced-motion:reduce){.sc-venn.is-met .sc-vglow{animation:none}}
