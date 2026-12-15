@@ -1281,3 +1281,10 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc-wlist b{font-size:15px;color:var(--navy)}
 @media(max-width:700px){.sc-waves{grid-template-columns:1fr;gap:18px}}
 .sc-wlist .sq{display:inline-block;width:12px;height:12px;border-radius:3px}
+
+/* 15/12: ConnectID steps, light: each step's bar a little longer than the last */
+.sc-grow li{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:20px}
+.sc-grow li>span{display:grid;gap:1px}
+.sc-grow b{font-size:14.5px;color:var(--navy)}
+.sc-grow small{font-size:12.5px;color:var(--text-2)}
+@media(max-width:560px){.sc-grow li{grid-template-columns:1fr;gap:6px}}
