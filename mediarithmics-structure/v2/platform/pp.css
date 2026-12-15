@@ -1288,3 +1288,20 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc-grow b{font-size:14.5px;color:var(--navy)}
 .sc-grow small{font-size:12.5px;color:var(--text-2)}
 @media(max-width:560px){.sc-grow li{grid-template-columns:1fr;gap:6px}}
+
+/* 15/12: ConnectID steps as a product card: Thomas's profile gains an ID or a channel at every step */
+.sc-pcard{max-width:620px;margin:0 auto;padding:18px 20px}
+.sc-phead{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sc-phead .ui-avatar{grid-row:span 2}
+.sc-phead b{font-size:15px;color:var(--navy)}
+.sc-phead small{font-size:12px;color:var(--text-2)}
+.sc-prows{list-style:none;margin:0;padding:0}
+.sc-prow{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sc-prow:last-child{border-bottom:0;padding-bottom:0}
+.sc-prow>small{font-size:12.5px;font-weight:600;color:var(--text-2)}
+.sc-prow>span{display:flex;flex-wrap:wrap;gap:6px}
+.sc-prow .sc-cids{font-style:normal;color:var(--navy)}
+.sc-prow .sc-ico{color:var(--accent)}
+.sc-prow:last-child .sc-cids{background:var(--accent);color:#fff}
+.sc-prow:last-child .sc-ico{color:#fff}
+@media(max-width:560px){.sc-prow{grid-template-columns:1fr;gap:6px}}
