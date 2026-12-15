@@ -843,3 +843,9 @@ html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
   .notes-btn::after{content:"Notes";font-size:13px}
   .notes-btn[aria-pressed=true]::after{content:"Hide"}
 }
+
+/* Cartes produits (15/12) : l'accroche des pages produits de Sam, puis sa phrase d'explication en plus petit. */
+.panel-text{gap:14px}
+.panel-text .button{margin-top:14px}
+.panel-text .panel-sub{max-width:30em;font-size:17px;font-weight:400;letter-spacing:0;line-height:1.5;color:var(--text-2)}
+@media(max-width:900px){.panel-text .panel-sub{order:1;font-size:16px}}
