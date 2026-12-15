@@ -331,7 +331,7 @@
       day: sc.querySelector('.sc-track.is-day'), timer: null, k: 0, story, feed, ids, landed: 0,
       tpn: sc.querySelector('.sc-tpn'), avatar: sc.querySelector('.sc-prof2 .ui-avatar'),
       venn: sc.querySelector('.sc-venn'),
-      cid: sc.querySelector('.sc-cid'), reach: sc.querySelector('.sc-reach'),
+      cid: sc.querySelector('.sc-cid'), reach: sc.querySelector('.sc-reach'), sw: sc.querySelector('.sc-sw'),
     };
   });
   const target = (d) => {
@@ -356,10 +356,12 @@
     d.landed = landed;
     if (d.cid) {
       d.cid.style.setProperty('--cc', ease(clamp((p - 0.02) / 0.14)));
+      if (d.sw) { const on = p > 0.3; if (on && d.sw.classList.contains('is-off')) pulse(d.sw); d.sw.classList.toggle('is-off', !on); }
+      d.cid.classList.toggle('is-pre', p < 1);
       d.cid.querySelectorAll('.sc-cl').forEach((el, j) => el.style.strokeDashoffset = 1 - ease(clamp((p - 0.2 - j * 0.11) / 0.12)));
       d.cid.querySelectorAll('.sc-ct,.sc-dev').forEach((el, j) => {
-        const k = ease(clamp((p - 0.22 - j * 0.13) / 0.12));
-        el.style.opacity = k >= 1 ? '' : k; el.style.scale = k >= 1 ? '' : 0.8 + 0.2 * k;
+        const k = ease(clamp((p - 0.36 - j * 0.12) / 0.1));
+        if (!el.classList.contains('sc-dev')) { el.style.opacity = k >= 1 ? '' : k; el.style.scale = k >= 1 ? '' : 0.8 + 0.2 * k; }
         if (k >= 1 && !el.classList.contains('is-on')) { el.classList.add('is-on'); pulse(el); }
         if (k < 1) el.classList.remove('is-on');
       });
@@ -390,7 +392,7 @@
     d.lis.forEach((el, j) => el.style.setProperty('--lp', clamp((p - 0.25 - j * 0.12) / 0.22)));
     d.sc.style.setProperty('--cp', clamp((p - 0.35) / 0.25));
     d.sparks.forEach((el) => { el.style.strokeDasharray = 1; el.style.strokeDashoffset = 1 - ease(clamp((p - 0.4) / 0.5)); });
-    const c = d.cid ? ease(clamp((p - 0.3) / 0.6)) : d.venn ? ease(clamp((p - 0.62) / 0.3)) : d.story ? ease(clamp((p - 0.9) / 0.1)) : ease(clamp((p - 0.2) / 0.75));
+    const c = d.cid ? ease(clamp((p - 0.36) / 0.5)) : d.venn ? ease(clamp((p - 0.62) / 0.3)) : d.story ? ease(clamp((p - 0.9) / 0.1)) : ease(clamp((p - 0.2) / 0.75));
     d.nums.forEach((f) => f(c));
     if (d.lead) {
       const t = d.story ? clamp((p - 0.7) / 0.2) : clamp((p - 0.05) / 0.8), chars = Math.round(d.full.length * t);
