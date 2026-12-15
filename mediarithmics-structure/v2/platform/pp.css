@@ -1613,3 +1613,4 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc-cid3 .is-web .sc-scr{margin:0 12% 7px}
 .sc-cid3 .is-web .sc-scr::after{left:-12%;right:-12%}
 .sc-cid3 .is-stb .sc-scr,.sc-cid3 .is-ctv .sc-scr{margin-inline:6%}
+@media(max-width:560px){.sc-cid3 .sc-devs{row-gap:24px}}
