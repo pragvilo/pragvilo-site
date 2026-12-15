@@ -526,3 +526,7 @@ footer nav a{padding-block:7px;line-height:1.3}
 .split-bar{height:52px;font-size:12px;line-height:1.2}
 .split-bar span{padding:0 6px;text-align:center}
 }
+
+/* 15/12: plain grey behind illustrations, no dot grid */
+.art-frame,.stage{background:var(--surface)}
+.case-art{background:var(--surface)}

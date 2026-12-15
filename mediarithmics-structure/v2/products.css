@@ -49,3 +49,6 @@
   .panel{break-inside:avoid}
   .stack.is-revealing .panel-art img{opacity:1;transform:none}
 }
+
+/* 15/12: plain grey behind illustrations, no dot grid */
+.panel-art{background:var(--surface)}
