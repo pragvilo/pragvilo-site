@@ -289,83 +289,91 @@
   }
 })();
 
-/* Product illustrations: each one builds itself once when it comes into view (cards, then lines, bars and figures).
-   Nothing is hidden without JavaScript or with reduced motion: the illustration is simply there. */
-(() => {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const scenes = document.querySelectorAll('.sc');
-  if (calm || !scenes.length || !('IntersectionObserver' in window)) return;
-  const PARTS = '.sc-card,.sc-dark,.sc-track li,.sc-chain>div,.sc-bars li,.sc-meet,.sc-split2>div,.sc-note,.sc-legend li';
-  const count = (el, delay) => {
-    const raw = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild : null;
-    if (!raw) return;
-    const m = raw.textContent.match(/^([^\d]*)([\d.,]+)(.*)$/s);
-    if (!m) return;
-    const [, pre, num, post] = m, comma = num.includes(','), dec = (num.split('.')[1] || '').length;
-    const end = parseFloat(num.replace(/,/g, '')), fmt = (v) => {
-      let s = v.toFixed(dec);
-      if (comma) s = Number(s).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-      return pre + s + post;
-    };
-    raw.textContent = fmt(0);
-    setTimeout(() => {
-      const t0 = performance.now(), dur = 700;
-      const step = (now) => {
-        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        raw.textContent = fmt(end * e);
-        if (k < 1) requestAnimationFrame(step); else raw.textContent = pre + num + post;
-      };
-      requestAnimationFrame(step);
-    }, delay);
-  };
-  scenes.forEach((sc) => {
-    const parts = sc.querySelectorAll(PARTS);
-    parts.forEach((el, i) => el.style.setProperty('--i', i));
-    sc.querySelectorAll('.sc-track li').forEach((el, i) => el.style.setProperty('--j', i));
-    sc.querySelectorAll('.sc-spark path').forEach((p) => p.setAttribute('pathLength', '1'));
-    sc.classList.add('is-armed');
-  });
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    const sc = e.target;
-    io.unobserve(sc);
-    sc.classList.add('is-in');
-    sc.querySelectorAll('.sc-big,.sc-num').forEach((n) => {
-      const host = n.closest(PARTS);
-      count(n, 120 + (host ? +host.style.getPropertyValue('--i') : 0) * 70);
-    });
-  }), { threshold: 0.3 });
-  scenes.forEach((sc) => io.observe(sc));
-})();
-
-/* Illustrations, after they are built: the AI brief types itself, the customer's day lights up event by event
-   while it is on screen, and the build classes are released so cards answer the pointer. */
+/* Product illustrations, driven by the scroll: each one builds as it rises into view and unbuilds when scrolled back.
+   Cards rise in turn, lines draw, bars grow, figures count, the AI brief types. A light easing smooths the scroll.
+   With reduced motion (or without JavaScript) nothing moves and everything is simply shown. */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const scenes = [...document.querySelectorAll('.sc.is-armed')];
+  const scenes = [...document.querySelectorAll('.sc')];
   if (!scenes.length) return;
-  scenes.forEach((sc) => {
+  const PARTS = '.sc-card,.sc-dark,.sc-track li,.sc-chain>div,.sc-bars li,.sc-meet,.sc-split2>div,.sc-note,.sc-legend li';
+  const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const ease = (v) => 1 - Math.pow(1 - v, 3);
+  const num = (el) => {
+    const t = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild : null;
+    const m = t && t.textContent.match(/^([^\d]*)([\d.,]+)(.*)$/s);
+    if (!m) return null;
+    const [, pre, n, post] = m, comma = n.includes(','), dec = (n.split('.')[1] || '').length, end = parseFloat(n.replace(/,/g, ''));
+    return (k) => {
+      if (k >= 1) { t.textContent = pre + n + post; return; }
+      let v = (end * k).toFixed(dec);
+      if (comma) v = Number(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      t.textContent = pre + v + post;
+    };
+  };
+  const data = scenes.map((sc) => {
+    const parts = [...sc.querySelectorAll(PARTS)];
     const lead = sc.querySelector('.sc-lead');
     const full = lead ? lead.textContent : '';
-    if (lead) { lead.setAttribute('aria-label', full); lead.textContent = ''; lead.classList.add('is-typing'); }
-    const day = sc.querySelector('.sc-track.is-day');
-    let timer = null, k = 0;
-    const steps = day ? [...day.children] : [];
-    const play = () => { if (timer || !steps.length) return; timer = setInterval(() => { steps.forEach((li) => li.classList.remove('is-hot')); steps[k % steps.length].classList.add('is-hot'); k++; }, 1400); };
-    const stop = () => { clearInterval(timer); timer = null; };
-    const mo = new MutationObserver(() => {
-      if (!sc.classList.contains('is-in')) return;
-      mo.disconnect();
-      if (lead) {
-        let i = 0;
-        const type = () => { lead.textContent = full.slice(0, ++i); if (i < full.length) setTimeout(type, 24); else setTimeout(() => lead.classList.remove('is-typing'), 900); };
-        setTimeout(type, 250);
-      }
-      setTimeout(() => {
-        sc.classList.remove('is-armed');
-        if (day) new IntersectionObserver(([e]) => (e.isIntersecting ? play() : stop())).observe(sc);
-      }, 2200);
-    });
-    mo.observe(sc, { attributes: true, attributeFilter: ['class'] });
+    if (lead) lead.setAttribute('aria-label', full);
+    sc.querySelectorAll('.sc-spark path').forEach((p) => p.setAttribute('pathLength', '1'));
+    sc.classList.add('is-scrub');
+    return {
+      sc, parts, lead, full, shown: 0,
+      bars: [...sc.querySelectorAll('.ui-meter i,.sc-split2 i,.sc-vs i')],
+      cols: [...sc.querySelectorAll('.sc-cols-mini i')],
+      lis: [...sc.querySelectorAll('.sc-track li')],
+      sparks: [...sc.querySelectorAll('.sc-spark path')],
+      nums: [...sc.querySelectorAll('.sc-big,.sc-num')].map(num).filter(Boolean),
+      day: sc.querySelector('.sc-track.is-day'), timer: null, k: 0,
+    };
   });
+  const target = (d) => {
+    const r = d.sc.getBoundingClientRect(), vh = innerHeight;
+    const start = vh * 0.92, end = Math.min(vh * 0.6 - r.height / 2, vh * 0.92 - 1);
+    return clamp((start - r.top) / Math.max(1, start - end));
+  };
+  const paint = (d) => {
+    const p = d.shown, n = d.parts.length, step = Math.min(0.08, 0.5 / Math.max(1, n));
+    d.parts.forEach((el, i) => {
+      const k = ease(clamp((p - i * step) / 0.3));
+      el.style.opacity = k >= 1 ? '' : k;
+      el.style.transform = k >= 1 ? '' : `translateY(${(1 - k) * 18}px)`;
+    });
+    const b = ease(clamp((p - 0.3) / 0.55));
+    d.bars.forEach((el) => { el.style.transform = b >= 1 ? '' : `scaleX(${b})`; el.style.transformOrigin = 'left'; });
+    d.cols.forEach((el) => { el.style.transform = b >= 1 ? '' : `scaleY(${b})`; el.style.transformOrigin = 'bottom'; });
+    d.lis.forEach((el, j) => el.style.setProperty('--lp', clamp((p - 0.25 - j * 0.1) / 0.18)));
+    d.sc.style.setProperty('--cp', clamp((p - 0.35) / 0.25));
+    d.sparks.forEach((el) => { el.style.strokeDasharray = 1; el.style.strokeDashoffset = 1 - ease(clamp((p - 0.4) / 0.5)); });
+    const c = ease(clamp((p - 0.15) / 0.65));
+    d.nums.forEach((f) => f(c));
+    if (d.lead) {
+      const t = clamp((p - 0.05) / 0.55), chars = Math.round(d.full.length * t);
+      d.lead.textContent = d.full.slice(0, chars);
+      d.lead.classList.toggle('is-typing', chars < d.full.length);
+    }
+    const done = p > 0.995;
+    d.sc.classList.toggle('is-in', done);
+    if (d.day) {
+      if (done && !d.timer) d.timer = setInterval(() => { const li = [...d.day.children]; li.forEach((x) => x.classList.remove('is-hot')); li[d.k++ % li.length].classList.add('is-hot'); }, 1400);
+      if (!done && d.timer) { clearInterval(d.timer); d.timer = null; d.day.querySelectorAll('.is-hot').forEach((x) => x.classList.remove('is-hot')); }
+    }
+  };
+  let raf = 0;
+  const frame = () => {
+    raf = 0;
+    let moving = false;
+    data.forEach((d) => {
+      const t = target(d), diff = t - d.shown;
+      if (Math.abs(diff) < 0.002) { if (d.shown !== t) { d.shown = t; paint(d); } return; }
+      d.shown += diff * 0.14; moving = true; paint(d);
+    });
+    if (moving) raf = requestAnimationFrame(frame);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  data.forEach(paint);
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick);
+  kick();
 })();

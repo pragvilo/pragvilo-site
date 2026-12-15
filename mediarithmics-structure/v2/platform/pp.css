@@ -942,3 +942,13 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc-track li>.sc-tile{display:none}
 .sc-track li:has(>.sc-tile)::before{top:9px}
 }
+
+/* 15/12: scroll-driven illustrations (JS sets --lp per step and --cp for connectors; defaults show everything) */
+.sc-track li::before{transform:scaleX(var(--lp,1));transform-origin:left}
+.sc :is(.sc-branch,.sc-merge,.sc-brief)::before,.sc :is(.sc-branch,.sc-merge,.sc-brief)::after{opacity:var(--cp,1)}
+.sc.is-scrub .sc-track li::before{transition:none}
+@media(max-width:560px){.sc-track li::before{transform:scaleY(var(--lp,1));transform-origin:top}}
+@media(hover:hover){
+.sc.is-in .sc-card{transition:border-color .2s,transform .2s var(--ease-out)}
+.sc.is-in .sc-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+}
