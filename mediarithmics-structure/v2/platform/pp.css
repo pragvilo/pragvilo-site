@@ -1404,3 +1404,11 @@ footer nav a{padding-block:7px;line-height:1.3}
 @media(prefers-reduced-motion:reduce){.sc.is-gap .sc-ck .sc-dark{animation:none}}
 .sc-ck .sc-vs i{background:color-mix(in srgb,var(--navy) 24%,var(--white))}
 .sc-ck .sc-vs li:first-child i,.sc-ck .sc-vs li i{background:color-mix(in srgb,var(--navy) 24%,var(--white))}
+
+/* 15/12: CDP hero, lighter: short rows, IDs as icon chips that pop as each touchpoint lands */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sc-ids3{display:flex;gap:8px;justify-content:flex-start;flex-wrap:nowrap}
+.sc-ids3 li{width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center;justify-content:center}
+.sc-ids3 li .sc-ico{margin:0}
+.sc-ids3 li .sc-ico svg{width:17px;height:17px}
+.sc-prof2 .sc-feed small{font-size:11.5px}
