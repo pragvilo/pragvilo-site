@@ -288,3 +288,52 @@
 
   }
 })();
+
+/* Product illustrations: each one builds itself once when it comes into view (cards, then lines, bars and figures).
+   Nothing is hidden without JavaScript or with reduced motion: the illustration is simply there. */
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scenes = document.querySelectorAll('.sc');
+  if (calm || !scenes.length || !('IntersectionObserver' in window)) return;
+  const PARTS = '.sc-card,.sc-dark,.sc-track li,.sc-chain>div,.sc-bars li,.sc-meet,.sc-split2>div,.sc-note,.sc-legend li';
+  const count = (el, delay) => {
+    const raw = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild : null;
+    if (!raw) return;
+    const m = raw.textContent.match(/^([^\d]*)([\d.,]+)(.*)$/s);
+    if (!m) return;
+    const [, pre, num, post] = m, comma = num.includes(','), dec = (num.split('.')[1] || '').length;
+    const end = parseFloat(num.replace(/,/g, '')), fmt = (v) => {
+      let s = v.toFixed(dec);
+      if (comma) s = Number(s).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      return pre + s + post;
+    };
+    raw.textContent = fmt(0);
+    setTimeout(() => {
+      const t0 = performance.now(), dur = 700;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        raw.textContent = fmt(end * e);
+        if (k < 1) requestAnimationFrame(step); else raw.textContent = pre + num + post;
+      };
+      requestAnimationFrame(step);
+    }, delay);
+  };
+  scenes.forEach((sc) => {
+    const parts = sc.querySelectorAll(PARTS);
+    parts.forEach((el, i) => el.style.setProperty('--i', i));
+    sc.querySelectorAll('.sc-track li').forEach((el, i) => el.style.setProperty('--j', i));
+    sc.querySelectorAll('.sc-spark path').forEach((p) => p.setAttribute('pathLength', '1'));
+    sc.classList.add('is-armed');
+  });
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const sc = e.target;
+    io.unobserve(sc);
+    sc.classList.add('is-in');
+    sc.querySelectorAll('.sc-big,.sc-num').forEach((n) => {
+      const host = n.closest(PARTS);
+      count(n, 120 + (host ? +host.style.getPropertyValue('--i') : 0) * 70);
+    });
+  }), { threshold: 0.3 });
+  scenes.forEach((sc) => io.observe(sc));
+})();
