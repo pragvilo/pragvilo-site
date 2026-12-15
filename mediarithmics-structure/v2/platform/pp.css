@@ -1637,3 +1637,19 @@ footer nav a{padding-block:7px;line-height:1.3}
   .sc-cid3 .is-ctv .sc-scr{aspect-ratio:16/10;margin-bottom:13px}
   .sc-cid3 .is-social .sc-scr{aspect-ratio:9/16;width:100%;max-width:none;margin-bottom:0}
 }
+/* 15/12: ConnectID hero on phones. Two rows, each centred, the same gap between devices in both rows; each device box as wide as the device you see */
+@media(max-width:560px){
+  .sc-cid3 .sc-devs{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;column-gap:28px;row-gap:24px}
+  .sc-cid3 .sc-dev{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .sc-cid3 .sc-dev.is-web{width:42%}
+  .sc-cid3 .sc-dev.is-stb{width:38%}
+  .sc-cid3 .sc-dev.is-social{width:19%}
+  .sc-cid3 .sc-dev.is-ctv{width:42%}
+  .sc-cid3 .sc-dev p{white-space:nowrap}
+  .sc-cid3 .sc-scr{width:100%;max-width:none;height:auto;margin:0}
+  .sc-cid3 .is-web .sc-scr{width:82%;aspect-ratio:16/10;margin-bottom:7px}
+  .sc-cid3 .is-web .sc-scr::after{left:-11%;right:-11%}
+  .sc-cid3 .is-stb .sc-scr{aspect-ratio:16/10;margin-bottom:17px}
+  .sc-cid3 .is-ctv .sc-scr{aspect-ratio:16/10;margin-bottom:13px}
+  .sc-cid3 .is-social .sc-scr{aspect-ratio:9/16;width:100%;max-width:none;margin-bottom:0}
+}
