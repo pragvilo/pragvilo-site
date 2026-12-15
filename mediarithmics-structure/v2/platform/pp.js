@@ -65,4 +65,32 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+
+  /* Product video: Sam's scenes play one after another, 5 s each. Pause button, chapter buttons, no autoplay with reduced motion. */
+  document.querySelectorAll('[data-player]').forEach((pl) => {
+    const slides = [...pl.querySelectorAll('[data-slide]')];
+    const chaps = [...pl.querySelectorAll('[data-chapter]')];
+    const btn = pl.querySelector('[data-pause]');
+    const DUR = 5000;
+    let cur = 0, t0 = performance.now(), paused = calm, held = 0, raf;
+    const show = (i) => {
+      cur = (i + slides.length) % slides.length; t0 = performance.now(); held = 0;
+      slides.forEach((s, k) => { s.classList.toggle('is-on', k === cur); s.setAttribute('aria-hidden', String(k !== cur)); });
+      chaps.forEach((c, k) => { c.classList.toggle('is-on', k === cur); c.classList.toggle('is-done', k < cur); c.style.removeProperty('--p'); });
+    };
+    const setPaused = (p) => { if (!p && paused) t0 = performance.now() - held; paused = p; btn.classList.toggle('is-paused', p); btn.setAttribute('aria-label', p ? 'Play' : 'Pause'); };
+    const tick = (now) => {
+      if (!paused) {
+        held = now - t0;
+        if (held >= DUR) show(cur + 1);
+        else chaps[cur].style.setProperty('--p', (held / DUR * 100) + '%');
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    btn.addEventListener('click', () => setPaused(!paused));
+    chaps.forEach((c, k) => c.addEventListener('click', () => { show(k); }));
+    setPaused(paused);
+    /* Only runs while visible */
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { t0 = performance.now() - held; raf = requestAnimationFrame(tick); } else cancelAnimationFrame(raf); }).observe(pl);
+  });
 })();

@@ -336,3 +336,30 @@
 ol{list-style:none;margin:0;padding:0}
 .video{aspect-ratio:auto;min-height:clamp(200px,26vw,360px)}
 .report{font-size:13px}
+
+/* Product video = Sam's scenes played in a 16:9 frame (15/12). Fade 220ms, 5s per scene, paused with reduced motion. */
+.player{display:grid;gap:12px}
+.stage{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:12px;background:var(--surface) radial-gradient(circle,var(--line) 1px,transparent 1.4px) 0 0/18px 18px;overflow:hidden}
+.slide{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:clamp(14px,2vw,28px);padding:clamp(20px,4vw,56px);opacity:0;visibility:hidden;transition:opacity .22s var(--ease),visibility 0s .22s}
+.slide.is-on{opacity:1;visibility:visible;transition:opacity .22s var(--ease)}
+.slide-title{display:flex;align-items:center;gap:10px;font-size:clamp(18px,2vw,26px);font-weight:600;letter-spacing:-.02em;text-align:center}
+.slide .scene-art{width:min(100%,520px);flex:none;padding:20px;border:1px solid var(--line);background:var(--white);zoom:1.35}
+.pause{position:absolute;right:14px;bottom:14px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--white);cursor:pointer}
+.pause::before,.pause::after{content:"";position:absolute;top:13px;width:4px;height:14px;background:var(--navy)}
+.pause::before{left:14px}.pause::after{right:14px}
+.pause.is-paused::before{left:15px;width:0;height:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent var(--navy);background:none}
+.pause.is-paused::after{display:none}
+.chapters{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
+.chapter{display:grid;gap:6px;padding:6px 0;border:0;background:none;text-align:left;cursor:pointer;color:var(--text-2)}
+.chapter b{font-size:14px;font-weight:600}
+.chapter.is-on{color:var(--text)}
+.chapter .bar{display:block;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.chapter .bar i{display:block;height:100%;width:0;background:var(--navy)}
+.chapter.is-done .bar i{width:100%}
+.chapter.is-on .bar i{width:var(--p,0%)}
+@media(max-width:700px){
+  .stage{aspect-ratio:4/5}
+  .slide .scene-art{zoom:1}
+  .chapters{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+  .chapter b{display:none}
+}
