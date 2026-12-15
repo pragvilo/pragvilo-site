@@ -1266,3 +1266,18 @@ footer nav a{padding-block:7px;line-height:1.3}
 .sc-fax{display:flex;justify-content:space-between;margin-top:14px;font-size:12.5px;color:var(--text-2)}
 .sc-fax span:last-child{font-weight:600;color:var(--navy)}
 @media(max-width:700px){.sc-fh{grid-template-columns:1fr 1fr;gap:12px}.sc-fh div:last-child{grid-column:span 2}.sc-fun{height:90px}}
+
+/* 15/12: ConnectID "Every step widens your reach": ripples spreading from known customers */
+.sc-waves{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center}
+.sc-waves svg{display:block;width:100%;height:auto;overflow:visible}
+.sc-seg.is-ring{transform-box:view-box;transform-origin:300px 300px;stroke:#fff;stroke-width:3}
+.sc-wl{font-size:14px;font-weight:700;fill:#fff;text-anchor:middle;pointer-events:none}
+.sc-wlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.sc-wlist li{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--text-2)}
+.sc-wlist .sq{flex:none;margin-top:4px}
+.sc-wlist .sq.navy{background:var(--navy)}.sc-wlist .sq.teal{background:#1E87B4}
+.sc-wlist span{display:grid}
+.sc-wlist small{font-size:11px;font-weight:700;color:var(--cyan-text)}
+.sc-wlist b{font-size:15px;color:var(--navy)}
+@media(max-width:700px){.sc-waves{grid-template-columns:1fr;gap:18px}}
+.sc-wlist .sq{display:inline-block;width:12px;height:12px;border-radius:3px}
