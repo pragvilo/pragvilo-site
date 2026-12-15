@@ -329,47 +329,51 @@
     };
   });
   const target = (d) => {
+    if (d.sc.closest('.pp-hero')) return 1; /* the top illustration builds on arrival */
     const r = d.sc.getBoundingClientRect(), vh = innerHeight;
-    const start = vh * 0.92, end = Math.min(vh * 0.6 - r.height / 2, vh * 0.92 - 1);
+    const start = vh * 0.98, end = Math.min(vh * 0.42 - r.height / 2, vh * 0.98 - 1);
     return clamp((start - r.top) / Math.max(1, start - end));
   };
   const paint = (d) => {
-    const p = d.shown, n = d.parts.length, step = Math.min(0.08, 0.5 / Math.max(1, n));
+    const p = d.shown, n = d.parts.length, step = Math.min(0.1, 0.55 / Math.max(1, n));
     d.parts.forEach((el, i) => {
-      const k = ease(clamp((p - i * step) / 0.3));
+      const k = ease(clamp((p - i * step) / 0.4));
       el.style.opacity = k >= 1 ? '' : k;
       el.style.transform = k >= 1 ? '' : `translateY(${(1 - k) * 18}px)`;
     });
-    const b = ease(clamp((p - 0.3) / 0.55));
+    const b = ease(clamp((p - 0.35) / 0.6));
     d.bars.forEach((el) => { el.style.transform = b >= 1 ? '' : `scaleX(${b})`; el.style.transformOrigin = 'left'; });
     d.cols.forEach((el) => { el.style.transform = b >= 1 ? '' : `scaleY(${b})`; el.style.transformOrigin = 'bottom'; });
-    d.lis.forEach((el, j) => el.style.setProperty('--lp', clamp((p - 0.25 - j * 0.1) / 0.18)));
+    d.lis.forEach((el, j) => el.style.setProperty('--lp', clamp((p - 0.25 - j * 0.12) / 0.22)));
     d.sc.style.setProperty('--cp', clamp((p - 0.35) / 0.25));
     d.sparks.forEach((el) => { el.style.strokeDasharray = 1; el.style.strokeDashoffset = 1 - ease(clamp((p - 0.4) / 0.5)); });
-    const c = ease(clamp((p - 0.15) / 0.65));
+    const c = ease(clamp((p - 0.2) / 0.75));
     d.nums.forEach((f) => f(c));
     if (d.lead) {
-      const t = clamp((p - 0.05) / 0.55), chars = Math.round(d.full.length * t);
+      const t = clamp((p - 0.05) / 0.8), chars = Math.round(d.full.length * t);
       d.lead.textContent = d.full.slice(0, chars);
       d.lead.classList.toggle('is-typing', chars < d.full.length);
     }
     const done = p > 0.995;
     d.sc.classList.toggle('is-in', done);
     if (d.day) {
-      if (done && !d.timer) d.timer = setInterval(() => { const li = [...d.day.children]; li.forEach((x) => x.classList.remove('is-hot')); li[d.k++ % li.length].classList.add('is-hot'); }, 1400);
+      if (done && !d.timer) d.timer = setInterval(() => { const li = [...d.day.children]; li.forEach((x) => x.classList.remove('is-hot')); li[d.k++ % li.length].classList.add('is-hot'); }, 2200);
       if (!done && d.timer) { clearInterval(d.timer); d.timer = null; d.day.querySelectorAll('.is-hot').forEach((x) => x.classList.remove('is-hot')); }
     }
   };
-  let raf = 0;
-  const frame = () => {
+  let raf = 0, last = 0;
+  const frame = (now) => {
     raf = 0;
+    const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
+    last = now;
+    const pull = 1 - Math.exp(-dt / 0.45); /* time-based smoothing: same pace whatever the screen's frame rate */
     let moving = false;
     data.forEach((d) => {
       const t = target(d), diff = t - d.shown;
       if (Math.abs(diff) < 0.002) { if (d.shown !== t) { d.shown = t; paint(d); } return; }
-      d.shown += diff * 0.14; moving = true; paint(d);
+      d.shown += diff * pull; moving = true; paint(d);
     });
-    if (moving) raf = requestAnimationFrame(frame);
+    if (moving) raf = requestAnimationFrame(frame); else last = 0;
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   data.forEach(paint);
