@@ -331,6 +331,7 @@
       day: sc.querySelector('.sc-track.is-day'), timer: null, k: 0, story, feed, ids, landed: 0,
       tpn: sc.querySelector('.sc-tpn'), avatar: sc.querySelector('.sc-prof2 .ui-avatar'),
       venn: sc.querySelector('.sc-venn'),
+      gap: sc.querySelector('.sc-gap'),
       segs: [...sc.querySelectorAll('.sc-seg')],
       crowd: sc.querySelector('.sc-crowd'),
       prows: [...sc.querySelectorAll('.sc-prow')], rbar: sc.querySelector('.sc-rbar2 i'),
@@ -391,7 +392,8 @@
       el.style.transform = k >= 1 ? '' : `translateY(${(1 - k) * 18}px)`;
     });
     const b = ease(clamp((p - 0.35) / 0.6));
-    d.bars.forEach((el) => { el.style.transform = b >= 1 ? '' : `scaleX(${b})`; el.style.transformOrigin = 'left'; });
+    d.bars.forEach((el, j) => { const bj = ease(clamp((p - 0.3 - j * 0.07) / 0.45)); el.style.transform = bj >= 1 ? '' : `scaleX(${bj})`; el.style.transformOrigin = 'left'; });
+    if (d.gap) { const g = ease(clamp((p - 0.62) / 0.2)); d.gap.style.opacity = g >= 1 ? '' : g; d.gap.style.transform = g >= 1 ? '' : `scaleX(${0.4 + 0.6 * g})`; d.sc.classList.toggle('is-gap', g >= 1); }
     d.cols.forEach((el) => { el.style.transform = b >= 1 ? '' : `scaleY(${b})`; el.style.transformOrigin = 'bottom'; });
     d.segs.forEach((el, j) => {
       const i = el.dataset.i ? +el.dataset.i : j;
