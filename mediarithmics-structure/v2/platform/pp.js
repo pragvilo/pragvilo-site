@@ -338,6 +338,7 @@
     };
   });
   const target = (d) => {
+    if (d.hold != null) return d.hold;
     if (d.sc.closest('.pp-hero')) return 1; /* the top illustration builds on arrival, as a timed story */
     const r = d.sc.getBoundingClientRect(), vh = innerHeight;
     const start = vh * 1.0, end = Math.min(vh * 0.34 - r.height / 2, vh * 1.0 - 1);
@@ -359,7 +360,7 @@
     d.landed = landed;
     if (d.cid) {
       d.cid.style.setProperty('--cc', ease(clamp((p - 0.02) / 0.14)));
-      if (d.sw) { const on = p > 0.3; if (on && d.sw.classList.contains('is-off')) pulse(d.sw); d.sw.classList.toggle('is-off', !on); }
+      if (d.sw) { const on = p > 0.3; if (on && d.sw.classList.contains('is-off')) pulse(d.sw); d.sw.classList.toggle('is-off', !on); const kb = d.sw.querySelector('.sc-knob'); if (kb) kb.setAttribute('aria-checked', on); }
       d.cid.classList.toggle('is-pre', p < 1);
       d.cid.querySelectorAll('.sc-cl').forEach((el, j) => el.style.strokeDashoffset = 1 - ease(clamp((p - 0.2 - j * 0.11) / 0.12)));
       d.cid.querySelectorAll('.sc-ct,.sc-dev').forEach((el, j) => {
@@ -439,11 +440,20 @@
     data.forEach((d) => {
       const t = target(d), diff = t - d.shown;
       if (Math.abs(diff) < 0.002) { if (d.shown !== t) { d.shown = t; paint(d); } return; }
-      d.shown = d.story ? Math.min(t, d.shown + dt / 6.5) : d.shown + diff * pull; moving = true; paint(d);
+      d.shown = d.story ? Math.min(t, d.shown + dt / (d.hold != null ? 2.6 : 6.5)) : d.shown + diff * pull; moving = true; paint(d);
     });
     if (moving) raf = requestAnimationFrame(frame); else last = 0;
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  data.forEach((d) => {
+    if (!d.sw) return;
+    const set = (on) => { d.hold = on ? 1 : 0.2; kick(); };
+    d.sw.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      set(b.classList.contains('is-r') ? true : b.classList.contains('is-l') ? false : d.sw.classList.contains('is-off'));
+    });
+  });
   data.forEach(paint);
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', kick);
