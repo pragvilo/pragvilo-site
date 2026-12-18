@@ -1690,3 +1690,12 @@ footer nav a{padding-block:7px;line-height:1.3}
 .res-body b{font-size:17px;line-height:1.3}
 .res-all{margin-top:28px;text-align:center}
 @media(hover:hover) and (pointer:fine){.res-card:hover{border-color:var(--accent)}}
+/* 18/12: Resources on phones, compact list: small image left, text right */
+@media(max-width:760px){
+  .res-grid{gap:10px}
+  .res-card{flex-direction:row;align-items:stretch}
+  .res-img{flex:none;width:112px;aspect-ratio:auto;min-height:84px}
+  .res-body{padding:10px 14px;gap:4px;justify-content:center;min-width:0}
+  .res-meta{font-size:11px}
+  .res-body b{font-size:15px}
+}
