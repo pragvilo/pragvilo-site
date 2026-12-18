@@ -1729,3 +1729,6 @@ footer nav a{padding-block:7px;line-height:1.3}
   .legal-body h2{font-size:21px;margin-top:36px}
 }
 .legal-table td{font-weight:400}.legal-table tbody th{font-weight:700}
+/* 18/12: legal text column ~75 characters per line; tables keep the wider width on desktop */
+.legal-body{max-width:38em}
+@media(min-width:900px){.legal-table{margin-inline:-4em}}
