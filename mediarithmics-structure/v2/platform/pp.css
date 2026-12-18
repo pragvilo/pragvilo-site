@@ -1810,3 +1810,6 @@ footer nav a{padding-block:7px;line-height:1.3}
 }
 .res-grid.rp-anim>*{transform:translateY(8px);transition:opacity 220ms var(--ease-out) calc(var(--i,0) * 70ms),transform 240ms var(--ease-out) calc(var(--i,0) * 70ms),border-color .2s ease}
 .res-grid.rp-anim.is-in>*{transform:none}
+/* 18/12: Resources cards, each row rises in with a 70 ms stagger across its columns */
+.res-card.rp-card{opacity:0;transform:translateY(8px);transition:opacity 220ms var(--ease-out) calc(var(--i,0) * 70ms),transform 240ms var(--ease-out) calc(var(--i,0) * 70ms),border-color .2s ease}
+.res-card.rp-card.is-in{opacity:1;transform:none}

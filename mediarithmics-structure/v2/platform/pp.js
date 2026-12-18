@@ -477,3 +477,22 @@
     io.observe(g);
   });
 })();
+
+// 18/12: Resources pages, cards rise in row by row as they reach the screen
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const grids = [...document.querySelectorAll('.res-grid')].filter((g) => !g.closest('.case-rel'));
+  if (!grids.length) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  grids.forEach((g) => {
+    const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+    [...g.children].forEach((c, i) => {
+      if (c.getBoundingClientRect().bottom < 0) return;
+      c.style.setProperty('--i', i % cols);
+      c.classList.add('rp-card');
+      io.observe(c);
+    });
+  });
+})();
