@@ -1667,3 +1667,4 @@ footer nav a{padding-block:7px;line-height:1.3}
 .role-prods .card{color:inherit;text-decoration:none;transition:border-color .2s ease}
 .role-prods .card b{font-size:17px}.role-prods .card span{color:var(--text-2);font-size:14px}
 @media(hover:hover) and (pointer:fine){.role-prods .card:hover{border-color:var(--accent)}}
+.role-hero~.pp-section .pp-head p{margin-top:12px;max-width:44em}#platform{scroll-margin-top:80px}
