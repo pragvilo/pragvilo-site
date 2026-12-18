@@ -461,3 +461,19 @@
   addEventListener('resize', kick);
   kick();
 })();
+
+// 18/12: Solutions pages, colour markers draw in one by one as each list enters the screen
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const groups = [...document.querySelectorAll('.rp-feat,.rp-rows,.rp-rules,.rp-check')];
+  if (!groups.length) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  groups.forEach((g) => {
+    [...g.children].forEach((c, i) => c.style.setProperty('--i', i));
+    if (g.getBoundingClientRect().bottom < 0) return;
+    g.classList.add('rp-anim');
+    io.observe(g);
+  });
+})();
