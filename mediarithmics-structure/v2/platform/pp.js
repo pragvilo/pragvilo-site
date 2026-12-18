@@ -465,7 +465,7 @@
 // 18/12: Solutions pages, colour markers draw in one by one as each list enters the screen
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const groups = [...document.querySelectorAll('.rp-feat,.rp-rows,.rp-rules,.rp-check')];
+  const groups = [...document.querySelectorAll('.rp-feat,.rp-rows,.rp-rules,.rp-check,.case-rel .res-grid')];
   if (!groups.length) return;
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }

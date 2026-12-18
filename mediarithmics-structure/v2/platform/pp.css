@@ -1803,3 +1803,10 @@ footer nav a{padding-block:7px;line-height:1.3}
 .rp-rules.rp-anim .rp-col{position:relative;border-top-color:transparent}
 .rp-rules.rp-anim .rp-col::before{content:"";position:absolute;left:0;right:0;top:-3px;height:3px;background:var(--rc);transform:scaleX(0);transform-origin:left;transition:transform 240ms var(--ease-out) calc(var(--i,0) * 70ms)}
 .rp-rules.rp-anim.is-in .rp-col::before{transform:none}
+/* 18/12: case studies, the cover settles in on load, related cards rise in one by one */
+@media(prefers-reduced-motion:no-preference){
+  .case-cover{animation:case-cover-in 260ms var(--ease-out) 120ms both}
+  @keyframes case-cover-in{from{opacity:0;transform:scale(.97)}}
+}
+.res-grid.rp-anim>*{transform:translateY(8px);transition:opacity 220ms var(--ease-out) calc(var(--i,0) * 70ms),transform 240ms var(--ease-out) calc(var(--i,0) * 70ms),border-color .2s ease}
+.res-grid.rp-anim.is-in>*{transform:none}
