@@ -1679,3 +1679,4 @@ footer nav a{padding-block:7px;line-height:1.3}
 }
 .role-quote{max-width:980px}.role-quote .pp-quote{margin:0}
 .role-links .role-case{max-width:none;margin:0;height:100%}
+@media(max-width:560px){.role-hero.is-long h1{font-size:28px;line-height:1.15}}
