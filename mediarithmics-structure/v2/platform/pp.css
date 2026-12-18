@@ -1677,3 +1677,5 @@ footer nav a{padding-block:7px;line-height:1.3}
   .role-points .card>:not(.sq),.role-prods .card>:not(.sq){grid-column:2}
   .role-points .card p{font-size:15px}
 }
+.role-quote{max-width:980px}.role-quote .pp-quote{margin:0}
+.role-links .role-case{max-width:none;margin:0;height:100%}
